@@ -1,0 +1,115 @@
+@import "tailwindcss";
+
+@theme {
+  --font-serif: "Cormorant Garamond", Georgia, serif;
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+
+  /* Rich Heritage Sandstone, Teak & Terracotta Finish */
+  --color-parchment: #E8DFD0;
+  --color-linen: #DDD1BC;
+  --color-warmcard: #F3ECE0;
+  --color-forest: #1C261F;
+  --color-bronze: #53493E;
+  --color-terracotta: #9E3B2B;
+  --color-terracotta-soft: #B8523A;
+  --color-brass: #9C6B21;
+
+  /* Semantic aliases */
+  --color-sand: #E8DFD0;
+  --color-cream: #DDD1BC;
+  --color-ocean: #1C261F;
+  --color-bluehour: #222B24;
+  --color-amber-gold: #9C6B21;
+  --color-amber-hover: #7E5518;
+}
+
+@layer base {
+  html {
+    background-color: #E8DFD0;
+    color: #1C261F;
+    color-scheme: light;
+    overflow-x: clip;
+    -webkit-text-size-adjust: 100%;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    background-color: #E8DFD0;
+    color: #1C261F;
+    font-family: var(--font-sans);
+    overflow-x: clip;
+    /* Clean warm sandstone gradient — zero SVG feTurbulence scroll repaint lag */
+    background-image:
+      radial-gradient(ellipse 90% 45% at 50% 0%, rgba(158, 59, 43, 0.05), transparent 60%),
+      radial-gradient(ellipse 65% 45% at 100% 40%, rgba(156, 107, 33, 0.06), transparent 55%);
+    @apply antialiased selection:bg-[#9E3B2B]/20 selection:text-[#1C261F];
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-serif);
+  }
+
+  @media (max-width: 767px) {
+    input, select, textarea {
+      font-size: 16px !important;
+    }
+  }
+
+  input, select, textarea {
+    -webkit-appearance: none;
+    appearance: none;
+  }
+
+  input[type="checkbox"], input[type="radio"] {
+    -webkit-appearance: auto;
+    appearance: auto;
+  }
+
+  input::placeholder, textarea::placeholder {
+    color: rgba(83, 73, 62, 0.62);
+  }
+
+  option {
+    background-color: #F3ECE0;
+    color: #1C261F;
+  }
+}
+
+@layer utilities {
+  .section-spacing {
+    @apply py-[clamp(4rem,9vw,8rem)];
+  }
+  .gpu-layer {
+    transform: translateZ(0);
+    will-change: transform, opacity;
+  }
+  .editorial-panel {
+    background-color: #DDD1BC;
+    border: 1px solid rgba(112, 78, 42, 0.22);
+    box-shadow: 0 18px 42px -24px rgba(45, 32, 18, 0.22);
+  }
+  .dark-glass {
+    background-color: #F3ECE0;
+    border: 1px solid rgba(112, 78, 42, 0.22);
+    box-shadow: 0 18px 42px -20px rgba(45, 32, 18, 0.22);
+  }
+  .dusk-vignette {
+    background: radial-gradient(ellipse at center, transparent 48%, rgba(28, 38, 31, 0.28) 100%);
+  }
+  .ornament-rule {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+  .ornament-rule::before,
+  .ornament-rule::after {
+    content: "";
+    width: 2.25rem;
+    height: 1px;
+    background-color: currentColor;
+    opacity: 0.45;
+  }
+  .safe-pb {
+    padding-bottom: max(1rem, env(safe-area-inset-bottom));
+  }
+}
