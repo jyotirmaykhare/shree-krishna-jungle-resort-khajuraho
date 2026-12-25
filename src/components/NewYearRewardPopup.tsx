@@ -150,7 +150,7 @@ export default function NewYearRewardPopup() {
             </button>
 
             {/* Left / Top Editorial Photograph */}
-            <div className="relative h-44 w-full overflow-hidden bg-[#16231C] sm:h-52 md:h-auto md:min-h-[470px]">
+            <div className="relative h-32 w-full overflow-hidden bg-[#16231C] sm:h-48 md:h-auto md:min-h-[470px]">
               <img
                 src="/media/resort/wedding-arch-bluehour.jpg"
                 alt="Shri Krishna Jungle Resort twilight courtyard"
@@ -179,7 +179,7 @@ export default function NewYearRewardPopup() {
             </div>
 
             {/* Right / Main Letterpress Content */}
-            <div className="relative flex flex-col justify-center px-7 py-9 sm:px-10 sm:py-11 md:px-12">
+            <div className="relative flex flex-col justify-center px-6 py-6 sm:px-10 sm:py-10 md:px-12">
               {/* Subtle inset double-frame border */}
               <div
                 aria-hidden="true"

@@ -80,7 +80,7 @@ export default function DiningPage() {
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
                 placeholder="Search dishes..."
-                className="w-full rounded-full border border-[#704E2A]/28 bg-[#DDD1BC] py-2 pl-10 pr-4 text-xs text-ocean outline-none focus:border-amber-gold"
+                className="min-h-[44px] w-full rounded-full border border-[#704E2A]/28 bg-[#DDD1BC] py-2.5 pl-10 pr-4 text-base sm:text-xs text-ocean outline-none focus:border-amber-gold"
               />
             </label>
           </div>

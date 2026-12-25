@@ -138,13 +138,13 @@ export default function Navbar() {
             exit={{ opacity: 0, y: -10 }}
             transition={{ duration: 0.2 }}
             style={{ paddingBottom: "max(2rem, env(safe-area-inset-bottom))" }}
-            className="lg:hidden absolute top-full left-0 right-0 max-h-[calc(100dvh-4.25rem)] overflow-y-auto overscroll-contain bg-[#EAE0CE]/98 backdrop-blur-xl border-b border-[#704E2A]/20 px-6 py-6 flex flex-col items-center space-y-2.5 shadow-xl"
+            className="lg:hidden absolute top-full left-0 right-0 max-h-[calc(100dvh-4.25rem)] overflow-y-auto overscroll-contain bg-[#EAE0CE] border-b border-[#704E2A]/25 px-6 py-5 flex flex-col items-center space-y-1 shadow-2xl"
           >
             <NavLink
               to="/"
               end
               className={({ isActive }) =>
-                `font-serif text-xl ${isActive ? "text-[#9E3B2B]" : "text-[#1C261F]"}`
+                `inline-flex min-h-[44px] w-full items-center justify-center font-serif text-xl ${isActive ? "text-[#9E3B2B]" : "text-[#1C261F]"}`
               }
             >
               Home
@@ -154,7 +154,7 @@ export default function Navbar() {
                 key={item.to}
                 to={item.to}
                 className={({ isActive }) =>
-                  `font-serif text-xl ${isActive ? "text-[#9E3B2B]" : "text-[#1C261F]"}`
+                  `inline-flex min-h-[44px] w-full items-center justify-center font-serif text-xl ${isActive ? "text-[#9E3B2B]" : "text-[#1C261F]"}`
                 }
               >
                 {item.label}
@@ -166,13 +166,13 @@ export default function Navbar() {
               )}
               target="_blank"
               rel="noopener noreferrer"
-              className="mt-2 rounded-full bg-[#9E3B2B] px-9 py-3 text-xs font-semibold uppercase tracking-[0.2em] text-[#FAF6EF]"
+              className="mt-3 inline-flex min-h-[46px] w-full max-w-xs items-center justify-center rounded-full bg-[#9E3B2B] px-8 py-3 text-xs font-semibold uppercase tracking-[0.2em] text-[#FAF6EF]"
             >
               Inquire on WhatsApp
             </a>
             <Link
               to="/admin/login"
-              className="rounded-full border border-[#704E2A]/40 bg-[#F3ECE0] px-9 py-2.5 text-xs font-medium uppercase tracking-[0.2em] text-[#1C261F]"
+              className="mt-1 inline-flex min-h-[44px] w-full max-w-xs items-center justify-center rounded-full border border-[#704E2A]/40 bg-[#F3ECE0] px-8 py-2.5 text-xs font-medium uppercase tracking-[0.2em] text-[#1C261F]"
             >
               Admin Login
             </Link>

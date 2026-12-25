@@ -116,18 +116,18 @@ export default function RoomsPage() {
                     </div>
                     <div className="p-6 flex flex-col justify-between">
                       <div>
-                        <div className="flex items-start justify-between gap-4">
-                          <div>
+                        <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-2 sm:gap-4">
+                          <div className="min-w-0">
                             <span className="text-[10px] uppercase tracking-[0.24em] text-terracotta">
                               {room.category}
                             </span>
-                            <h2 className="mt-1 font-serif text-3xl text-ocean">{room.name}</h2>
+                            <h2 className="mt-1 font-serif text-2xl sm:text-3xl leading-tight text-ocean">{room.name}</h2>
                           </div>
-                          <div className="text-right shrink-0">
-                            <span className="font-serif text-2xl text-terracotta">
+                          <div className="sm:text-right shrink-0">
+                            <span className="font-serif text-2xl text-terracotta tabular-nums">
                               ₹{room.baseTariff.toLocaleString("en-IN")}
                             </span>
-                            <span className="block text-[10px] uppercase tracking-[0.16em] text-[#5C554C]/80">
+                            <span className="inline sm:block ml-1.5 sm:ml-0 text-[10px] uppercase tracking-[0.16em] text-[#5C554C]/80">
                               / night base
                             </span>
                           </div>
@@ -187,14 +187,14 @@ export default function RoomsPage() {
               </h3>
 
               <div className="mt-5 space-y-4 text-sm">
-                <div className="grid grid-cols-2 gap-3">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   <label className="block">
                     <span className="text-[10px] uppercase tracking-[0.18em] text-[#5C554C]">Check-in</span>
                     <input
                       type="date"
                       value={checkIn}
                       onChange={(e) => setCheckIn(e.target.value)}
-                      className="mt-1 w-full rounded-lg border border-[#704E2A]/28 bg-sand px-3 py-2 text-xs"
+                      className="mt-1 min-h-[44px] w-full rounded-lg border border-[#704E2A]/28 bg-sand px-3 py-2 text-base sm:text-xs"
                     />
                   </label>
                   <label className="block">
@@ -204,7 +204,7 @@ export default function RoomsPage() {
                       value={checkOut}
                       min={checkIn || undefined}
                       onChange={(e) => setCheckOut(e.target.value)}
-                      className="mt-1 w-full rounded-lg border border-[#704E2A]/28 bg-sand px-3 py-2 text-xs"
+                      className="mt-1 min-h-[44px] w-full rounded-lg border border-[#704E2A]/28 bg-sand px-3 py-2 text-base sm:text-xs"
                     />
                   </label>
                 </div>
@@ -216,9 +216,10 @@ export default function RoomsPage() {
                       type="number"
                       min={1}
                       max={20}
+                      inputMode="numeric"
                       value={guests}
                       onChange={(e) => setGuests(Math.max(1, Number(e.target.value) || 1))}
-                      className="mt-1 w-full rounded-lg border border-[#704E2A]/28 bg-sand px-3 py-2 text-xs"
+                      className="mt-1 min-h-[44px] w-full rounded-lg border border-[#704E2A]/28 bg-sand px-3 py-2 text-base sm:text-xs"
                     />
                   </label>
                   <label className="block">
@@ -227,9 +228,10 @@ export default function RoomsPage() {
                       type="number"
                       min={1}
                       max={10}
+                      inputMode="numeric"
                       value={roomsCount}
                       onChange={(e) => setRoomsCount(Math.max(1, Number(e.target.value) || 1))}
-                      className="mt-1 w-full rounded-lg border border-[#704E2A]/28 bg-sand px-3 py-2 text-xs"
+                      className="mt-1 min-h-[44px] w-full rounded-lg border border-[#704E2A]/28 bg-sand px-3 py-2 text-base sm:text-xs"
                     />
                   </label>
                 </div>
@@ -272,20 +274,21 @@ export default function RoomsPage() {
                   />
                 </label>
 
-                <div className="grid grid-cols-2 gap-3 print:hidden">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 print:hidden">
                   <input
                     type="text"
                     placeholder="Your Name"
                     value={guestName}
                     onChange={(e) => setGuestName(e.target.value)}
-                    className="rounded-lg border border-[#704E2A]/28 bg-sand px-3 py-2 text-xs"
+                    className="min-h-[44px] w-full rounded-lg border border-[#704E2A]/28 bg-sand px-3 py-2 text-base sm:text-xs"
                   />
                   <input
                     type="tel"
+                    inputMode="tel"
                     placeholder="Phone Number"
                     value={guestPhone}
                     onChange={(e) => setGuestPhone(e.target.value)}
-                    className="rounded-lg border border-[#704E2A]/28 bg-sand px-3 py-2 text-xs"
+                    className="min-h-[44px] w-full rounded-lg border border-[#704E2A]/28 bg-sand px-3 py-2 text-base sm:text-xs"
                   />
                 </div>
               </div>
@@ -321,18 +324,18 @@ export default function RoomsPage() {
                 <button
                   type="button"
                   onClick={handleRequestReservation}
-                  className="inline-flex h-11 items-center justify-center gap-2 rounded-full bg-ocean px-6 text-xs font-medium uppercase tracking-[0.18em] text-sand hover:bg-[#C45B3E] hover:text-[#FAF6EF] transition-colors"
+                  className="inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-full bg-ocean px-5 py-3 text-center text-[11px] font-medium uppercase leading-snug tracking-[0.16em] text-sand hover:bg-[#C45B3E] hover:text-[#FAF6EF] transition-colors"
                 >
-                  <MessageCircle className="h-4 w-4" />
-                  Request Reservation on WhatsApp
+                  <MessageCircle className="h-4 w-4 shrink-0" />
+                  <span>Request via WhatsApp</span>
                 </button>
                 <button
                   type="button"
                   onClick={() => window.print()}
-                  className="inline-flex h-10 items-center justify-center gap-2 rounded-full border border-[#704E2A]/35 px-6 text-[11px] uppercase tracking-[0.18em] text-ocean hover:border-amber-gold transition-colors"
+                  className="inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-full border border-[#704E2A]/35 px-5 py-2.5 text-[11px] uppercase tracking-[0.16em] text-ocean hover:border-amber-gold transition-colors"
                 >
-                  <Printer className="h-3.5 w-3.5" />
-                  Print Inquiry Summary
+                  <Printer className="h-3.5 w-3.5 shrink-0" />
+                  <span>Print Inquiry Summary</span>
                 </button>
               </div>
             </aside>

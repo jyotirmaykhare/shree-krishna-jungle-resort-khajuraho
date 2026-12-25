@@ -9,7 +9,7 @@ interface FooterProps {
 export default function Footer({ onOpenPolicy }: FooterProps) {
   return (
     <footer
-      style={{ paddingBottom: "max(5.5rem, calc(env(safe-area-inset-bottom) + 5rem))" }}
+      style={{ paddingBottom: "max(6.25rem, calc(env(safe-area-inset-bottom) + 5.5rem))" }}
       className="bg-[#1F2A24] text-[#F7F3EC]/80 pt-14 px-6 md:px-10 border-t border-[#F7F3EC]/10"
     >
       <div className="mx-auto grid max-w-7xl grid-cols-1 gap-10 md:grid-cols-[1.3fr_1fr_1.4fr_1fr]">
