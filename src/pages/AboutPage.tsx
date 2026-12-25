@@ -110,9 +110,18 @@ export default function AboutPage() {
           <span className="text-[11px] font-medium uppercase tracking-[0.32em] text-terracotta">
             Guest Information
           </span>
-          <h2 className="mt-3 text-4xl font-light text-ocean mb-8">
-            Cancellation &amp; Rescheduling Policy
+          <h2 className="mt-3 text-4xl font-light text-ocean">
+            {RESORT.cancellationPolicyMeta.title}
           </h2>
+          <p className="mt-2 text-[11px] uppercase tracking-[0.2em] text-[#5C554C]">
+            Last Updated: {RESORT.cancellationPolicyMeta.lastUpdated}
+          </p>
+          <p className="mt-4 max-w-2xl text-sm font-light leading-relaxed text-[#3E463F]">
+            {RESORT.cancellationPolicyMeta.intro}
+          </p>
+          <p className="mt-8 mb-3 text-[11px] font-semibold uppercase tracking-[0.26em] text-terracotta">
+            {RESORT.cancellationPolicyMeta.rulesHeading}
+          </p>
 
           <div className="divide-y divide-[#704E2A]/20 border-y border-[#704E2A]/25">
             {RESORT.cancellationPolicy.map((item, idx) => {

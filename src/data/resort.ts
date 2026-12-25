@@ -49,22 +49,28 @@ export const RESORT = {
       },
     ],
   },
+  cancellationPolicyMeta: {
+    title: "Cancellation Policy",
+    lastUpdated: "May 1, 2024",
+    intro:
+      "We understand that plans can change. Our cancellation policy is designed to be fair to our guests while allowing us time to rebook the rooms.",
+    rulesHeading: "Standard Cancellation Rules",
+  },
   cancellationPolicy: [
     {
-      window: "15 or more days before check-in",
-      detail: "Full refund of advance deposit or one complimentary date reschedule within 6 months.",
+      window: "Free Cancellation",
+      detail:
+        "Bookings canceled up to 48 hours before the standard check-in time (12:00 PM) will be eligible for a 100% refund of the advance paid.",
     },
     {
-      window: "7 to 14 days before check-in",
-      detail: "50% of the advance deposit is refundable, or 100% credit toward a future stay.",
+      window: "Partial Charge",
+      detail:
+        "Bookings canceled between 24 and 48 hours before check-in will incur a charge equivalent to 50% of the first night's room rate.",
     },
     {
-      window: "Less than 7 days before check-in / No-show",
-      detail: "Advance deposit is non-refundable. Date changes may be requested subject to availability.",
-    },
-    {
-      window: "Weddings, Group Buyouts & Peak Festivals",
-      detail: "Custom booking terms apply — 30+ days notice is required for any rescheduling requests.",
+      window: "Late Cancellation / No Show",
+      detail:
+        "Bookings canceled less than 24 hours before check-in, or in the case of a no-show, will incur a 100% charge of the first night's room rate.",
     },
   ],
 };

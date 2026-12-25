@@ -86,7 +86,7 @@ export default function Footer({ onOpenPolicy }: FooterProps) {
             onClick={onOpenPolicy}
             className="mt-2 inline-block text-xs underline underline-offset-4 text-sand/65 hover:text-amber-gold transition-colors"
           >
-            Cancellation &amp; Rescheduling Policy
+            Cancellation Policy
           </button>
         </div>
 

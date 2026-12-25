@@ -42,8 +42,11 @@ export default function CancellationModal({ open, onClose }: CancellationModalPr
                   id="cancellation-policy-title"
                   className="mt-2 font-serif text-3xl font-light text-[#1F2A24]"
                 >
-                  Cancellation &amp; Rescheduling
+                  {RESORT.cancellationPolicyMeta.title}
                 </h2>
+                <p className="mt-1 text-[11px] uppercase tracking-[0.18em] text-[#5C554C]">
+                  Last Updated: {RESORT.cancellationPolicyMeta.lastUpdated}
+                </p>
               </div>
               <button
                 type="button"
@@ -55,7 +58,15 @@ export default function CancellationModal({ open, onClose }: CancellationModalPr
               </button>
             </div>
 
-            <div className="mt-6 space-y-4 divide-y divide-[#704E2A]/18">
+            <p className="mt-5 text-xs leading-relaxed text-[#3E463F]">
+              {RESORT.cancellationPolicyMeta.intro}
+            </p>
+
+            <p className="mt-5 text-[10px] font-semibold uppercase tracking-[0.24em] text-[#9E3B2B]">
+              {RESORT.cancellationPolicyMeta.rulesHeading}
+            </p>
+
+            <div className="mt-3 space-y-4 divide-y divide-[#704E2A]/18">
               {RESORT.cancellationPolicy.map((item) => (
                 <div key={item.window} className="pt-4 first:pt-0">
                   <p className="text-sm font-medium text-[#1F2A24]">{item.window}</p>
