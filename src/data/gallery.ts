@@ -162,10 +162,10 @@ export const GALLERY_ITEMS: GalleryItem[] = [
   },
   {
     id: "g20",
-    title: "Garden Roundabout & Buddha",
+    title: "Shiva Garden Roundabout",
     category: "Lawns",
     src: "/media/resort/garden-buddha-circle.jpg",
-    caption: "Tranquil circular green garden centerpiece surrounding our statue.",
+    caption: "Tranquil circular green garden centerpiece surrounding the meditative Lord Shiva statue.",
   },
   {
     id: "g21",
