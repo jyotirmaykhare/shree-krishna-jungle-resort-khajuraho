@@ -98,14 +98,14 @@ export const GALLERY_ITEMS: GalleryItem[] = [
   // Rooms
   {
     id: "g11",
-    title: "AC Deluxe King Bedroom",
+    title: "Cottage Duplex Room",
     category: "Rooms",
     src: "/media/resort/room-deluxe-gold.jpg",
-    caption: "Warm golden lighting and restful king bedding in our AC Deluxe Room.",
+    caption: "Warm golden lighting and restful king bedding in our Cottage Duplex Room.",
   },
   {
     id: "g12",
-    title: "Family Suite Lounge",
+    title: "Cottage Duplex Non-Standard Suite Lounge",
     category: "Rooms",
     src: "/media/resort/suite-seating-lounge.jpg",
     caption: "Plush seating lounge crafted for families and wedding groups to unwind together.",

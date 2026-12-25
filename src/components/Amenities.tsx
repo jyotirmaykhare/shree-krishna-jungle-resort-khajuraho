@@ -17,7 +17,7 @@ const amenities = [
     id: "III",
     title: "Tranquil Heritage Stays",
     description:
-      "Air-conditioned rooms, family suites, and garden cottages minutes from the historic temples of Khajuraho with direct WhatsApp concierge booking.",
+      "Cottage duplex rooms and spacious suites minutes from the historic temples of Khajuraho with direct WhatsApp concierge booking.",
   },
 ];
 

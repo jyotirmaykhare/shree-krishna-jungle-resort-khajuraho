@@ -308,7 +308,7 @@ export default function WeddingsPage() {
                 href={buildWhatsAppUrl(buildMessage())}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex flex-1 items-center justify-center gap-2 rounded-full bg-ocean px-6 py-3.5 text-xs font-medium uppercase tracking-[0.18em] text-[#1F2A24] hover:bg-[#C45B3E] hover:text-[#FAF6EF] transition-colors"
+                className="inline-flex flex-1 items-center justify-center gap-2 rounded-full bg-ocean px-6 py-3.5 text-xs font-medium uppercase tracking-[0.18em] text-[#FAF6EF] hover:bg-[#C45B3E] hover:text-[#FAF6EF] transition-colors"
               >
                 <MessageCircle className="h-4 w-4" />
                 Send via WhatsApp

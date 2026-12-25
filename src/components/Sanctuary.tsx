@@ -54,7 +54,7 @@ export default function Sanctuary() {
               The Sanctuary
             </span>
             <h2 className="mt-3 font-serif text-4xl font-light md:text-5xl text-[#1C261F]">
-              Rooms &amp; <span className="italic text-[#9E3B2B]">Garden Cottages</span>
+              Cottage Duplex <span className="italic text-[#9E3B2B]">Rooms &amp; Suites</span>
             </h2>
           </div>
           <Link

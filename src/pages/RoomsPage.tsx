@@ -67,7 +67,7 @@ export default function RoomsPage() {
 
       <PageHero
         eyebrow="Accommodations"
-        title="Rooms & Garden Cottages"
+        title="Cottage Duplex Rooms & Suites"
         subtitle="Filter room categories, choose your preferred meal plan, and preview an indicative stay summary — no online payment required."
         image="/media/resort/room-cottage-canopy.jpg"
       />

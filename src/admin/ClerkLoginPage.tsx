@@ -2,6 +2,7 @@ import { SignIn, useAuth } from "@clerk/react";
 import { ArrowLeft, ShieldCheck } from "lucide-react";
 import { Link, Navigate } from "react-router-dom";
 import { RESORT } from "../data/resort";
+import SEO from "../components/SEO";
 
 const HAS_CLERK_KEY = Boolean(
   (import.meta.env.VITE_CLERK_PUBLISHABLE_KEY as string | undefined)?.trim()
@@ -16,6 +17,7 @@ export default function ClerkLoginPage() {
 
   return (
     <div className="min-h-screen bg-[#E8DFD0] text-[#1C261F] flex flex-col items-center justify-center p-6">
+      <SEO title="Admin Login" description="Protected staff sign-in portal for Shri Krishna Jungle Resort, Khajuraho." path="/admin/login" />
       <Link
         to="/"
         className="mb-6 inline-flex items-center gap-2 text-xs uppercase tracking-[0.22em] text-[#53493E] hover:text-[#9E3B2B] transition-colors"
