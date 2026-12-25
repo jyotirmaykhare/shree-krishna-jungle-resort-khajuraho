@@ -3,11 +3,12 @@ import { useEffect, useRef } from "react";
 
 const VIDEO_SRC = "/media/resort-highlight.mp4";
 const POSTER_SRC = "/media/resort-wide-bluehour.jpg";
-const AUTO_SCROLL_DELAY_MS = 4200; // Clean 4.2s preview, then gently glides to the next section
 
 export default function Hero() {
   const sectionRef = useRef<HTMLElement>(null);
-  const timerRef = useRef<number | null>(null);
+  const videoRef = useRef<HTMLVideoElement>(null);
+  const userInteractedRef = useRef(false);
+  const hasAutoScrolledRef = useRef(false);
 
   const scrollToNextSection = () => {
     const hero = sectionRef.current;
@@ -17,31 +18,42 @@ export default function Hero() {
   };
 
   useEffect(() => {
-    const clearAuto = () => {
-      if (timerRef.current !== null) {
-        window.clearTimeout(timerRef.current);
-        timerRef.current = null;
-      }
+    const markInteracted = () => {
+      userInteractedRef.current = true;
     };
 
-    // Only cancel on intentional user interaction
-    window.addEventListener("wheel", clearAuto, { passive: true, once: true });
-    window.addEventListener("touchstart", clearAuto, { passive: true, once: true });
-    window.addEventListener("keydown", clearAuto, { once: true });
-
-    timerRef.current = window.setTimeout(() => {
-      if (window.scrollY < 80) {
-        scrollToNextSection();
-      }
-    }, AUTO_SCROLL_DELAY_MS);
+    window.addEventListener("wheel", markInteracted, { passive: true, once: true });
+    window.addEventListener("touchstart", markInteracted, { passive: true, once: true });
+    window.addEventListener("keydown", markInteracted, { once: true });
 
     return () => {
-      clearAuto();
-      window.removeEventListener("wheel", clearAuto);
-      window.removeEventListener("touchstart", clearAuto);
-      window.removeEventListener("keydown", clearAuto);
+      window.removeEventListener("wheel", markInteracted);
+      window.removeEventListener("touchstart", markInteracted);
+      window.removeEventListener("keydown", markInteracted);
     };
   }, []);
+
+  const handleFirstLoopComplete = () => {
+    const video = videoRef.current;
+    if (video) {
+      // Keep looping smoothly in the background if the visitor scrolls back up
+      video.loop = true;
+      video.play().catch(() => {
+        // Autoplay restriction fallback — ignore silently
+      });
+    }
+
+    const modalOpen = document.body.style.overflow === "hidden";
+    if (
+      !modalOpen &&
+      !hasAutoScrolledRef.current &&
+      !userInteractedRef.current &&
+      window.scrollY < 80
+    ) {
+      hasAutoScrolledRef.current = true;
+      scrollToNextSection();
+    }
+  };
 
   return (
     <section
@@ -49,26 +61,25 @@ export default function Hero() {
       id="hero"
       className="relative aspect-[4/3] min-h-[300px] sm:aspect-auto sm:h-[72svh] md:h-[100svh] md:min-h-[600px] w-full overflow-hidden bg-[#1A241E]"
     >
-      {/* Hardware-accelerated seamless boomerang H.264 MP4 — zero JS lag, zero stutter, zero cuts */}
+      {/* Plays one full seamless loop before gently auto-scrolling, then loops continuously */}
       <video
+        ref={videoRef}
         src={VIDEO_SRC}
         poster={POSTER_SRC}
         autoPlay
-        loop
         muted
         playsInline
         preload="auto"
+        onEnded={handleFirstLoopComplete}
         className="h-full w-full object-cover"
       />
 
-      {/* Subtle Auto-Scroll Cue */}
+      {/* Manual Scroll Cue */}
       <button
         type="button"
         onClick={() => {
-          if (timerRef.current !== null) {
-            window.clearTimeout(timerRef.current);
-            timerRef.current = null;
-          }
+          userInteractedRef.current = true;
+          hasAutoScrolledRef.current = true;
           scrollToNextSection();
         }}
         aria-label="Scroll down to explore resort"
