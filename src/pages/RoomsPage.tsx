@@ -4,6 +4,7 @@ import SEO from "../components/SEO";
 import PageHero from "../components/PageHero";
 import { MEAL_PLANS, MealPlanCode, ROOMS } from "../data/rooms";
 import { buildWhatsAppUrl } from "../data/resort";
+import { submitPublicEnquiry } from "../lib/submitEnquiry";
 
 const FILTER_TABS = ["All", "Duplex", "Suite"] as const;
 
@@ -54,6 +55,15 @@ export default function RoomsPage() {
     .join("\n");
 
   const handleRequestReservation = () => {
+    void submitPublicEnquiry({
+      enquiry_type: "room",
+      name: guestName,
+      phone: guestPhone,
+      preferred_date: checkIn,
+      guest_estimate: guests,
+      message: inquiryText,
+      assigned_quote_inr: estimatedTotal,
+    });
     window.open(buildWhatsAppUrl(inquiryText), "_blank", "noopener,noreferrer");
   };
 

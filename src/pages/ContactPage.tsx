@@ -3,6 +3,7 @@ import { Facebook, Instagram, MapPin, MessageCircle, Phone } from "lucide-react"
 import SEO from "../components/SEO";
 import PageHero from "../components/PageHero";
 import { RESORT, buildWhatsAppUrl } from "../data/resort";
+import { submitPublicEnquiry } from "../lib/submitEnquiry";
 
 export default function ContactPage() {
   const [name, setName] = useState("");
@@ -21,6 +22,22 @@ export default function ContactPage() {
     ]
       .filter(Boolean)
       .join("\n");
+    const enquiryType = subject.toLowerCase().includes("wedding")
+      ? "wedding"
+      : subject.toLowerCase().includes("festival")
+        ? "festival"
+        : subject.toLowerCase().includes("event") || subject.toLowerCase().includes("party")
+          ? "event"
+          : subject.toLowerCase().includes("room")
+            ? "room"
+            : "general";
+
+    void submitPublicEnquiry({
+      enquiry_type: enquiryType,
+      name,
+      phone,
+      message: text,
+    });
     window.open(buildWhatsAppUrl(text), "_blank", "noopener,noreferrer");
   };
 

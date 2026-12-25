@@ -4,6 +4,7 @@ import SEO from "../components/SEO";
 import PageHero from "../components/PageHero";
 import { EVENT_PACKAGES, EVENT_TYPES, VENUE_CAPACITIES } from "../data/events";
 import { RESORT, buildWhatsAppUrl } from "../data/resort";
+import { submitPublicEnquiry } from "../lib/submitEnquiry";
 import { generateEventQuotationPDF } from "../utils/pdfQuote";
 
 export default function WeddingsPage() {
@@ -37,7 +38,16 @@ export default function WeddingsPage() {
 
   const handleDownloadPDF = (e: FormEvent) => {
     e.preventDefault();
-    generateEventQuotationPDF({
+    void submitPublicEnquiry({
+      enquiry_type: eventType.toLowerCase().includes("wedding") ? "wedding" : "event",
+      name,
+      phone,
+      email,
+      preferred_date: eventDate,
+      guest_estimate: guests,
+      message: buildMessage(),
+    });
+    void generateEventQuotationPDF({
       name,
       phone,
       email,
@@ -308,6 +318,17 @@ export default function WeddingsPage() {
                 href={buildWhatsAppUrl(buildMessage())}
                 target="_blank"
                 rel="noopener noreferrer"
+                onClick={() => {
+                  void submitPublicEnquiry({
+                    enquiry_type: eventType.toLowerCase().includes("wedding") ? "wedding" : "event",
+                    name,
+                    phone,
+                    email,
+                    preferred_date: eventDate,
+                    guest_estimate: guests,
+                    message: buildMessage(),
+                  });
+                }}
                 className="inline-flex flex-1 items-center justify-center gap-2 rounded-full bg-ocean px-6 py-3.5 text-xs font-medium uppercase tracking-[0.18em] text-[#FAF6EF] hover:bg-[#C45B3E] hover:text-[#FAF6EF] transition-colors"
               >
                 <MessageCircle className="h-4 w-4" />

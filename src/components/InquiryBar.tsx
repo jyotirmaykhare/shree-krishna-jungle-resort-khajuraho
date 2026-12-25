@@ -1,6 +1,7 @@
 import { FormEvent, useState } from "react";
 import { ArrowRight } from "lucide-react";
 import { buildWhatsAppUrl } from "../data/resort";
+import { submitPublicEnquiry } from "../lib/submitEnquiry";
 import DatePickerPopover from "./DatePickerPopover";
 
 export default function InquiryBar() {
@@ -34,6 +35,22 @@ export default function InquiryBar() {
     ]
       .filter(Boolean)
       .join("\n");
+
+    const enquiryType =
+      category.includes("Wedding")
+        ? "wedding"
+        : category.includes("Festival")
+          ? "festival"
+          : category.includes("Room")
+            ? "room"
+            : "event";
+
+    void submitPublicEnquiry({
+      enquiry_type: enquiryType,
+      preferred_date: checkIn,
+      guest_estimate: Number(guests) || 2,
+      message,
+    });
 
     window.open(buildWhatsAppUrl(message), "_blank", "noopener,noreferrer");
   };

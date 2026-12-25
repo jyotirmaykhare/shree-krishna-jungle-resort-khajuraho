@@ -1,4 +1,3 @@
-import { jsPDF } from "jspdf";
 import { RESORT } from "../data/resort";
 
 export interface QuotationInput {
@@ -14,7 +13,8 @@ export interface QuotationInput {
   notes: string;
 }
 
-export function generateEventQuotationPDF(data: QuotationInput) {
+export async function generateEventQuotationPDF(data: QuotationInput) {
+  const { jsPDF } = await import("jspdf");
   const doc = new jsPDF({ unit: "pt", format: "a4" });
   const margin = 48;
   const width = doc.internal.pageSize.getWidth();

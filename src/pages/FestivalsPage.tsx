@@ -4,6 +4,7 @@ import SEO from "../components/SEO";
 import PageHero from "../components/PageHero";
 import { FESTIVALS, FestivalEvent } from "../data/festivals";
 import { buildWhatsAppUrl } from "../data/resort";
+import { submitPublicEnquiry } from "../lib/submitEnquiry";
 
 export default function FestivalsPage() {
   const [selected, setSelected] = useState<FestivalEvent | null>(null);
@@ -20,6 +21,12 @@ export default function FestivalsPage() {
     ]
       .filter(Boolean)
       .join("\n");
+    void submitPublicEnquiry({
+      enquiry_type: "festival",
+      name: guestName,
+      guest_estimate: guestCount,
+      message: msg,
+    });
     window.open(buildWhatsAppUrl(msg), "_blank", "noopener,noreferrer");
     setSelected(null);
   };
