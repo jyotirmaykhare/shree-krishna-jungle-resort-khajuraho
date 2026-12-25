@@ -60,8 +60,8 @@ export default function RoomsPage() {
   return (
     <>
       <SEO
-        title="Rooms & Accommodation"
-        description="Explore Cottage Duplex Non-Standard (₹2,000), Cottage Duplex Room (₹2,500), Cottage Duplex Non-Standard Suite (₹5,500), and Cottage Duplex Suite (₹6,000) at Shri Krishna Jungle Resort, Khajuraho."
+        title="Luxury Rooms & Cottages Near Khajuraho | Shree Krishna Jungle Resort"
+        description="Explore Cottage Duplex Non-Standard (₹2,000), Cottage Duplex Room (₹2,500), Cottage Duplex Non-Standard Suite (₹5,500), and Cottage Duplex Suite (₹6,000) at Shree Krishna Jungle Resort, Khajuraho."
         path="/rooms"
       />
 

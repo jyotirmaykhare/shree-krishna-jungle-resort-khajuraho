@@ -1,0 +1,8 @@
+User-agent: *
+Allow: /
+Allow: /llms.txt
+Disallow: /admin
+Disallow: /admin/login
+Disallow: /login
+
+Sitemap: https://shree-krishna-jungle-resort-khajura.vercel.app/sitemap.xml

@@ -9,6 +9,7 @@ import {
   ArrowLeft,
 } from "lucide-react";
 import { Link } from "react-router-dom";
+import SEO from "../components/SEO";
 import BookingsLedger from "./BookingsLedger";
 import EnquiriesPipeline from "./EnquiriesPipeline";
 import RoomsPackagesCMS from "./RoomsPackagesCMS";
@@ -237,6 +238,12 @@ export default function AdminDashboard() {
 
   return (
     <div className="min-h-screen bg-[#E8DFD0] text-[#1C261F] flex flex-col lg:flex-row">
+      <SEO
+        title="Admin Dashboard"
+        description="Private staff management console for Shree Krishna Jungle Resort."
+        path="/admin"
+        noIndex
+      />
       {/* Bespoke Heritage Forest Left Rail (non-sticky, scrolls naturally) */}
       <aside className="bg-[#182620] text-[#F5EFE4] lg:w-72 lg:shrink-0 p-7 flex flex-col justify-between border-b lg:border-b-0 lg:border-r border-[#C9963B]/25">
         <div>

@@ -58,8 +58,8 @@ export default function WeddingsPage() {
   return (
     <>
       <SEO
-        title="Weddings & Events"
-        description="Plan luxury destination weddings, receptions, birthdays, anniversaries, and corporate retreats at Shri Krishna Jungle Resort, Khajuraho. Download a PDF quotation."
+        title="Destination Wedding & Event Resort in Khajuraho | Shree Krishna Jungle Resort"
+        description="Plan luxury destination weddings, receptions, birthdays, anniversaries, and corporate retreats at Shree Krishna Jungle Resort, Khajuraho. Download a PDF quotation."
         path="/weddings-events"
       />
 

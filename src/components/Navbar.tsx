@@ -11,6 +11,7 @@ const navItems = [
   { label: "Festivals", to: "/festivals" },
   { label: "Gallery", to: "/gallery" },
   { label: "Explore", to: "/explore" },
+  { label: "Blog", to: "/blog" },
   { label: "About", to: "/about" },
   { label: "Contact", to: "/contact" },
 ];

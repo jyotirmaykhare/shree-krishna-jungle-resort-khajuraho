@@ -64,6 +64,7 @@ export default function Footer({ onOpenPolicy }: FooterProps) {
             <li><Link to="/festivals" className="hover:text-amber-gold transition-colors">Festivals &amp; Dinners</Link></li>
             <li><Link to="/gallery" className="hover:text-amber-gold transition-colors">Gallery</Link></li>
             <li><Link to="/explore" className="hover:text-amber-gold transition-colors">Khajuraho Tourism</Link></li>
+            <li><Link to="/blog" className="hover:text-amber-gold transition-colors">Travel &amp; Wedding Blog</Link></li>
             <li><Link to="/about" className="hover:text-amber-gold transition-colors">About Us</Link></li>
           </ul>
         </div>

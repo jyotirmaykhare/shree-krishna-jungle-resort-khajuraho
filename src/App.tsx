@@ -9,6 +9,8 @@ import ExplorePage from "./pages/ExplorePage";
 import WeddingsPage from "./pages/WeddingsPage";
 import FestivalsPage from "./pages/FestivalsPage";
 import ContactPage from "./pages/ContactPage";
+import BlogPage from "./pages/BlogPage";
+import BlogPostPage from "./pages/BlogPostPage";
 import AdminDashboard from "./admin/AdminDashboard";
 import AdminGuard from "./admin/AdminGuard";
 import ClerkLoginPage from "./admin/ClerkLoginPage";
@@ -33,6 +35,8 @@ export default function App() {
           <Route path="/dining" element={<DiningPage />} />
           <Route path="/gallery" element={<GalleryPage />} />
           <Route path="/explore" element={<ExplorePage />} />
+          <Route path="/blog" element={<BlogPage />} />
+          <Route path="/blog/:slug" element={<BlogPostPage />} />
           <Route path="/weddings-events" element={<WeddingsPage />} />
           <Route path="/festivals" element={<FestivalsPage />} />
           <Route path="/contact" element={<ContactPage />} />

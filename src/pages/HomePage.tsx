@@ -8,6 +8,7 @@ import Experience from "../components/Experience";
 import Sanctuary from "../components/Sanctuary";
 import Amenities from "../components/Amenities";
 import Testimonials from "../components/Testimonials";
+import HomeFAQ from "../components/HomeFAQ";
 import CTA from "../components/CTA";
 import { RESORT } from "../data/resort";
 import { DINING_INFO, MENU_ITEMS } from "../data/dining";
@@ -31,8 +32,8 @@ export default function HomePage() {
   return (
     <>
       <SEO
-        title="Shri Krishna Jungle Resort, Khajuraho — Luxury Stays, Weddings & Events"
-        description="A quiet heritage sanctuary under the trees in Khajuraho — ideal for destination weddings, royal receptions, private parties, and serene stays."
+        title="Shree Krishna Jungle Resort | Best Jungle Resort Near Khajuraho"
+        description="Stay at Shree Krishna Jungle Resort, Khajuraho — serene cottage duplex rooms, pure-veg dining, and weddings 2.5 km from temples & near Panna National Park."
         path="/"
       />
 
@@ -449,6 +450,8 @@ export default function HomePage() {
       </section>
 
       <Testimonials />
+
+      <HomeFAQ />
 
       <CTA />
     </>
