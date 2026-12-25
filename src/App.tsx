@@ -10,13 +10,22 @@ import WeddingsPage from "./pages/WeddingsPage";
 import FestivalsPage from "./pages/FestivalsPage";
 import ContactPage from "./pages/ContactPage";
 import AdminDashboard from "./admin/AdminDashboard";
+import AdminGuard from "./admin/AdminGuard";
+import ClerkLoginPage from "./admin/ClerkLoginPage";
 
 export default function App() {
   return (
     <BrowserRouter>
       <Routes>
-        <Route path="/admin/login" element={<AdminDashboard initialView="login" />} />
-        <Route path="/admin" element={<AdminDashboard initialView="dashboard" />} />
+        <Route path="/admin/login/*" element={<ClerkLoginPage />} />
+        <Route
+          path="/admin"
+          element={
+            <AdminGuard>
+              <AdminDashboard />
+            </AdminGuard>
+          }
+        />
         <Route element={<Layout />}>
           <Route path="/" element={<HomePage />} />
           <Route path="/about" element={<AboutPage />} />

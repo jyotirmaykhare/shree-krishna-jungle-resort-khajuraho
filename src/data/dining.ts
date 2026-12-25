@@ -1,4 +1,4 @@
-export type MenuCategory = "Veg" | "Non-Veg" | "Bundelkhandi Specials" | "Beverages";
+export type MenuCategory = "Veg" | "Bundelkhandi Specials" | "Beverages";
 
 export interface MenuItem {
   id: string;
@@ -22,7 +22,6 @@ export const DINING_INFO = {
 
 export const MENU_CATEGORIES: MenuCategory[] = [
   "Veg",
-  "Non-Veg",
   "Bundelkhandi Specials",
   "Beverages",
 ];
@@ -57,36 +56,6 @@ export const MENU_ITEMS: MenuItem[] = [
     category: "Veg",
     price: 210,
     description: "Fragrant basmati cumin rice paired with freshly puffed wheat rotis.",
-  },
-  // Non-Veg
-  {
-    id: "nv1",
-    name: "Royal Butter Chicken",
-    category: "Non-Veg",
-    price: 420,
-    description: "Char-grilled chicken folded into velvety smoked tomato butter sauce.",
-    signature: true,
-  },
-  {
-    id: "nv2",
-    name: "Mutton Rogan Josh",
-    category: "Non-Veg",
-    price: 540,
-    description: "Tender slow-braised mutton infused with whole Kashmiri spices.",
-  },
-  {
-    id: "nv3",
-    name: "Chicken Tikka Angara",
-    category: "Non-Veg",
-    price: 390,
-    description: "Smoky yogurt-marinated skewers roasted over glowing charcoal.",
-  },
-  {
-    id: "nv4",
-    name: "Egg Curry Masala",
-    category: "Non-Veg",
-    price: 260,
-    description: "Homestyle boiled eggs simmered in roasted onion-tomato masala.",
   },
   // Bundelkhandi Specials
   {

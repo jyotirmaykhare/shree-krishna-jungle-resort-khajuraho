@@ -12,11 +12,7 @@ export const isSupabaseConfigured = Boolean(
 export const SUPABASE_PROJECT_URL =
   supabaseUrl || "https://exswumtynjdesouadsgo.supabase.co";
 
+// Data client only — authentication is handled exclusively by Clerk
 export const supabase: SupabaseClient | null = isSupabaseConfigured
-  ? createClient(supabaseUrl, supabaseAnonKey, {
-      auth: {
-        persistSession: true,
-        autoRefreshToken: true,
-      },
-    })
+  ? createClient(supabaseUrl, supabaseAnonKey)
   : null;

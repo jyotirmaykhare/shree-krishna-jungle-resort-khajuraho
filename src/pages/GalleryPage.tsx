@@ -42,7 +42,7 @@ export default function GalleryPage() {
         eyebrow="Photo Gallery"
         title="Scenes From the Courtyard"
         subtitle="Filter by moment and tap any photograph to view it full-screen."
-        image="/media/resort-wide-bluehour.jpg"
+        image="/media/resort/pathway-lights-dusk.jpg"
       />
 
       <section className="section-spacing bg-sand px-6 md:px-10">

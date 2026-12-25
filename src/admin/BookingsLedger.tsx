@@ -68,7 +68,7 @@ export default function BookingsLedger({
     guests_count: 2,
     extra_beds: 0,
     meal_plan: "CP",
-    quoted_total_inr: rooms[0]?.base_rate_inr ?? 2800,
+    quoted_total_inr: rooms[0]?.base_rate_inr ?? 2500,
     status: "inquiry",
     notes: "",
   };

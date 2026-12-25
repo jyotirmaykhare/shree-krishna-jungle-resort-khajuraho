@@ -16,7 +16,7 @@ Built with **React 19**, **Vite 6**, **TypeScript**, **Tailwind CSS v4**, **Fram
   - `/` — Home
   - `/about` — Story, red-and-cream heritage architecture, service standards & expandable cancellation policy
   - `/rooms` — Filterable categories, extra bed toggle, meal plan selector (`EP`, `CP`, `MAP`, `AP`), live indicative stay estimator, printable inquiry summary & WhatsApp handoff
-  - `/dining` — The Courtyard Kitchen timings + searchable, tabbed menu (`Veg`, `Non-Veg`, `Bundelkhandi Specials`, `Beverages`)
+  - `/dining` — The Courtyard Kitchen timings + searchable, tabbed pure-vegetarian menu (`Veg`, `Bundelkhandi Specials`, `Beverages`)
   - `/gallery` — Category-filtered lazy-loaded gallery with keyboard-navigable lightbox modal
   - `/explore` — Nearby Khajuraho attractions with high-resolution local photography, distances, drive times & embedded Google Map
   - `/weddings-events` — Event showcases, venue capacity cards, decor & catering packages, and branded **PDF Quotation Generator** (`jspdf`) + WhatsApp/Email share

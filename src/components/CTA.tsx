@@ -10,8 +10,8 @@ export default function CTA() {
       {/* Background Photo */}
       <div className="absolute inset-0">
         <img
-          src="/media/resort-wide-bluehour.jpg"
-          alt="Blue-hour garden pathway at Shri Krishna Jungle Resort"
+          src="/media/resort/walkway-lit-trees.jpg"
+          alt="Lit curved garden pathway beneath the trees at Shri Krishna Jungle Resort"
           loading="lazy"
           className="h-full w-full object-cover opacity-55"
         />

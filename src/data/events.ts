@@ -87,11 +87,11 @@ export const EVENT_PACKAGES = [
   {
     id: "catering-royal",
     type: "Catering",
-    name: "Royal Veg & Non-Veg Banquet",
+    name: "Royal Pure-Veg Banquet",
     startingPrice: 1250,
     priceLabel: "₹1,250 / plate",
     inclusions: [
-      "4 starters (veg & non-veg) + welcome mocktails",
+      "4 pure-veg starters + welcome mocktails",
       "6 mains with live tandoor & bread station",
       "3 desserts & kulhad chai counter",
     ],

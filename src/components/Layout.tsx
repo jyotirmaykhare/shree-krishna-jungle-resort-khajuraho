@@ -4,6 +4,8 @@ import Navbar from "./Navbar";
 import Footer from "./Footer";
 import WhatsAppButton from "./WhatsAppButton";
 import CancellationModal from "./CancellationModal";
+import NewYearOfferRibbon from "./NewYearOfferRibbon";
+import NewYearRewardPopup from "./NewYearRewardPopup";
 
 export default function Layout() {
   const [policyOpen, setPolicyOpen] = useState(false);
@@ -24,6 +26,10 @@ export default function Layout() {
       <Footer onOpenPolicy={() => setPolicyOpen(true)} />
 
       <WhatsAppButton />
+
+      <NewYearOfferRibbon />
+
+      <NewYearRewardPopup />
 
       <CancellationModal open={policyOpen} onClose={() => setPolicyOpen(false)} />
     </div>

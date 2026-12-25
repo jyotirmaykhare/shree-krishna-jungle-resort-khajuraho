@@ -17,7 +17,7 @@ export default function ExplorePage() {
         eyebrow="Khajuraho Tourism"
         title="Temples, Waterfalls & Wildlife"
         subtitle="Stay minutes from the Western Group of Temples and set out effortlessly to Panna National Park and the canyons of Raneh Falls."
-        image="/media/frames/frame-012.jpg"
+        image="/media/explore/western-temples.jpg"
       />
 
       <section className="section-spacing bg-sand px-6 md:px-10">

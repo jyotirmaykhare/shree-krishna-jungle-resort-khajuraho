@@ -5,7 +5,7 @@ import PageHero from "../components/PageHero";
 import { MEAL_PLANS, MealPlanCode, ROOMS } from "../data/rooms";
 import { buildWhatsAppUrl } from "../data/resort";
 
-const FILTER_TABS = ["All", "Deluxe", "Suite", "Cottage"] as const;
+const FILTER_TABS = ["All", "Duplex", "Suite"] as const;
 
 export default function RoomsPage() {
   const [filter, setFilter] = useState<(typeof FILTER_TABS)[number]>("All");
@@ -61,7 +61,7 @@ export default function RoomsPage() {
     <>
       <SEO
         title="Rooms & Accommodation"
-        description="Explore AC Deluxe Rooms, Family Suites, Heritage Courtyard Rooms, and Garden Cottages at Shri Krishna Jungle Resort, Khajuraho. Request reservation directly via WhatsApp."
+        description="Explore Cottage Duplex Non-Standard (₹2,000), Cottage Duplex Room (₹2,500), Cottage Duplex Non-Standard Suite (₹5,500), and Cottage Duplex Suite (₹6,000) at Shri Krishna Jungle Resort, Khajuraho."
         path="/rooms"
       />
 
@@ -69,7 +69,7 @@ export default function RoomsPage() {
         eyebrow="Accommodations"
         title="Rooms & Garden Cottages"
         subtitle="Filter room categories, choose your preferred meal plan, and preview an indicative stay summary — no online payment required."
-        image="/media/frames/frame-024.jpg"
+        image="/media/resort/room-cottage-canopy.jpg"
       />
 
       <section className="section-spacing bg-sand px-6 md:px-10">

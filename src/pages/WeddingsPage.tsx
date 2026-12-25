@@ -67,7 +67,7 @@ export default function WeddingsPage() {
         eyebrow="Weddings & Celebrations"
         title="Marry Under the Trees of Khajuraho"
         subtitle="Expansive celebration lawns, red-and-cream heritage balconies, and guestrooms all together — tailored for weddings, receptions, milestones, and retreats."
-        image="/media/resort-courtyard-hero.jpg"
+        image="/media/resort/wedding-arch-bluehour.jpg"
       />
 
       {/* Event Types */}
@@ -281,7 +281,7 @@ export default function WeddingsPage() {
                   className="mt-1 w-full rounded-lg border border-[#704E2A]/28 bg-sand px-3 py-2.5 text-sm"
                 >
                   <option>Signature Veg Feast</option>
-                  <option>Royal Veg &amp; Non-Veg Banquet</option>
+                  <option>Royal Pure-Veg Banquet</option>
                   <option>Custom Menu (Discuss on call)</option>
                 </select>
               </label>

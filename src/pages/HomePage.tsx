@@ -16,7 +16,7 @@ import { DESTINATIONS } from "../data/explore";
 import { GALLERY_ITEMS } from "../data/gallery";
 
 const RESORT_STATS = [
-  { value: "26+", label: "Rooms & Cottages", sub: "AC Deluxe, Suites & Verandas" },
+  { value: "26+", label: "Rooms & Cottages", sub: "Cottage Duplex Rooms & Suites" },
   { value: "450", label: "Wedding Lawn Capacity", sub: "Open-air under the trees" },
   { value: "2.5 km", label: "To UNESCO Temples", sub: "8 minutes from Western Group" },
   { value: "4.6", label: "Guest Rating / 5", sub: "Families & wedding hosts" },
@@ -136,8 +136,8 @@ export default function HomePage() {
           <div className="lg:col-span-7 relative">
             <div className="aspect-[4/3] w-full overflow-hidden bg-[#1C261F] shadow-[0_30px_60px_-28px_rgba(45,32,18,0.45)]">
               <img
-                src="/media/frames/frame-088.jpg"
-                alt="Evening lawn dining setup at Shri Krishna Jungle Resort"
+                src="/media/resort/dining-hall-warm.jpg"
+                alt="The Courtyard Kitchen dining hall at Shri Krishna Jungle Resort"
                 loading="lazy"
                 className="h-full w-full object-cover"
               />
@@ -211,7 +211,7 @@ export default function HomePage() {
                 Seasonal Calendar
               </span>
               <h2 className="mt-3 font-serif text-4xl font-light md:text-5xl text-[#1C261F]">
-                Festivals &amp; <span className="italic text-[#9E3B2B]">Evening Nights</span>
+                Seasonal <span className="italic text-[#9E3B2B]">Stays &amp; Dinners</span>
               </h2>
             </div>
             <Link

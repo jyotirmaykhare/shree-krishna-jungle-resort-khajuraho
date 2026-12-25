@@ -5,30 +5,39 @@ import { Link } from "react-router-dom";
 const stays = [
   {
     num: "I",
-    title: "AC Deluxe Room",
-    price: "₹2,800",
-    subtitle: "Sleeps 2 · Garden Window",
-    image: "/media/frames/frame-001.jpg",
+    title: "Cottage Duplex Non-Standard Room",
+    price: "₹2,000",
+    subtitle: "Sleeps 2 · Heritage Courtyard Access",
+    image: "/media/resort/balcony-seating-view.jpg",
     message:
-      "Hello Shri Krishna Jungle Resort, I'd like to inquire about the AC Deluxe room (₹2,800 per night).",
+      "Hello Shri Krishna Jungle Resort, I'd like to inquire about the Cottage Duplex Non-Standard Room (₹2,000 per night).",
   },
   {
     num: "II",
-    title: "Family Suite",
-    price: "₹4,200",
-    subtitle: "Sleeps 4 · Seating Area & Lawn View",
-    image: "/media/resort-courtyard-hero.jpg",
+    title: "Cottage Duplex Room",
+    price: "₹2,500",
+    subtitle: "Sleeps 2 · Standard King Duplex",
+    image: "/media/resort/room-deluxe-gold.jpg",
     message:
-      "Hello Shri Krishna Jungle Resort, I'd like to inquire about the Family Suite (₹4,200 per night).",
+      "Hello Shri Krishna Jungle Resort, I'd like to inquire about the Cottage Duplex Room (₹2,500 per night).",
   },
   {
     num: "III",
-    title: "Garden Cottage",
+    title: "Cottage Duplex Non-Standard Suite Room",
     price: "₹5,500",
-    subtitle: "Sleeps 2 · Private Shaded Veranda",
-    image: "/media/frames/frame-024.jpg",
+    subtitle: "Sleeps 3 · Spacious Lounge Suite",
+    image: "/media/resort/suite-seating-lounge.jpg",
     message:
-      "Hello Shri Krishna Jungle Resort, I'd like to inquire about the Garden Cottage (₹5,500 per night).",
+      "Hello Shri Krishna Jungle Resort, I'd like to inquire about the Cottage Duplex Non-Standard Suite Room (₹5,500 per night).",
+  },
+  {
+    num: "IV",
+    title: "Cottage Duplex Suite Room",
+    price: "₹6,000",
+    subtitle: "Sleeps 4 · Signature Canopy Suite",
+    image: "/media/resort/room-cottage-canopy.jpg",
+    message:
+      "Hello Shri Krishna Jungle Resort, I'd like to inquire about the Cottage Duplex Suite Room (₹6,000 per night).",
   },
 ];
 
@@ -57,7 +66,7 @@ export default function Sanctuary() {
           </Link>
         </div>
 
-        <div className="grid grid-cols-1 gap-10 md:grid-cols-3 md:gap-8">
+        <div className="grid grid-cols-1 gap-10 md:grid-cols-2 lg:grid-cols-4 md:gap-7">
           {stays.map((stay, i) => (
             <motion.article
               key={stay.title}

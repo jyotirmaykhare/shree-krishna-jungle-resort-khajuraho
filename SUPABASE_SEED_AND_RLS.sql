@@ -111,11 +111,16 @@ create policy "staff_all_enquiries"
 
 insert into public.rooms (slug, name, max_guests, base_rate_inr, extra_bed_inr, meal_plans, total_units, is_active)
 values
-  ('ac-deluxe', 'AC Deluxe Room', 2, 2800, 800, '{"EP":0,"CP":450,"MAP":1100,"AP":1650}'::jsonb, 10, true),
-  ('heritage-courtyard', 'Heritage Courtyard Room', 3, 3400, 850, '{"EP":0,"CP":450,"MAP":1100,"AP":1650}'::jsonb, 6, true),
-  ('family-suite', 'Family Suite', 4, 4200, 950, '{"EP":0,"CP":450,"MAP":1100,"AP":1650}'::jsonb, 4, true),
-  ('garden-cottage', 'Garden Cottage', 3, 5500, 1100, '{"EP":0,"CP":450,"MAP":1100,"AP":1650}'::jsonb, 4, true)
-on conflict (slug) do nothing;
+  ('cottage-duplex-non-standard', 'Cottage Duplex Non-Standard Room', 2, 2000, 700, '{"EP":0,"CP":450,"MAP":1100,"AP":1650}'::jsonb, 6, true),
+  ('cottage-duplex-room', 'Cottage Duplex Room', 2, 2500, 800, '{"EP":0,"CP":450,"MAP":1100,"AP":1650}'::jsonb, 10, true),
+  ('cottage-duplex-non-standard-suite', 'Cottage Duplex Non-Standard Suite Room', 3, 5500, 1000, '{"EP":0,"CP":450,"MAP":1100,"AP":1650}'::jsonb, 4, true),
+  ('cottage-duplex-suite', 'Cottage Duplex Suite Room', 4, 6000, 1100, '{"EP":0,"CP":450,"MAP":1100,"AP":1650}'::jsonb, 4, true)
+on conflict (slug) do update set
+  name = excluded.name,
+  max_guests = excluded.max_guests,
+  base_rate_inr = excluded.base_rate_inr,
+  extra_bed_inr = excluded.extra_bed_inr,
+  total_units = excluded.total_units;
 
 insert into public.packages (category, title, venue_name, min_guests, max_guests, base_price_inr, inclusions, is_active)
 select * from (values
@@ -142,3 +147,14 @@ select * from (values
   ('package', null::uuid, 'Prime Wedding Muhurat Season', '2026-11-15'::date, '2027-02-28'::date, array[0,1,2,3,4,5,6], 'multiplier', 1.20::numeric, 40, true)
 ) as r(target_type, target_id, rule_name, start_date, end_date, days_of_week, adjustment_type, adjustment_value, priority, is_active)
 where not exists (select 1 from public.pricing_rules);
+
+-- ============================================================================
+-- NEW YEAR 2027 OFFER EXPIRY CHECK (1 Jan 2027, 11:59:59 PM IST)
+-- ============================================================================
+create or replace function public.is_newyear2027_offer_active()
+returns boolean
+language sql
+stable
+as $$
+  select now() <= '2027-01-01 23:59:59+05:30'::timestamptz;
+$$;

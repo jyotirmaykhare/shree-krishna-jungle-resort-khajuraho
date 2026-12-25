@@ -27,16 +27,16 @@ export default function FestivalsPage() {
   return (
     <>
       <SEO
-        title="Festivals & Special Events"
-        description="Celebrate New Year's Eve, Diwali, Holi, Live Music evenings, DJ nights, and Royal Lantern Dinners at Shri Krishna Jungle Resort, Khajuraho."
+        title="Seasonal Stays & Dinners"
+        description="Simple seasonal gatherings for New Year's Eve, Diwali, Holi, and private garden dinners at Shri Krishna Jungle Resort, Khajuraho."
         path="/festivals"
       />
 
       <PageHero
-        eyebrow="Seasonal Celebrations"
-        title="Festivals & Evening Nights"
-        subtitle="From diya-lit Diwali retreats and vibrant Holi lawns to New Year galas, acoustic evenings, and private candlelit dinners."
-        image="/media/frames/frame-094.jpg"
+        eyebrow="Seasonal Gatherings"
+        title="Festivals & Garden Dinners"
+        subtitle="Simple, warm celebrations with family dining on the lawn for Diwali, Holi, New Year's Eve, and quiet outdoor dinners."
+        image="/media/resort/pathway-lights-dusk.jpg"
       />
 
       <section className="section-spacing bg-sand px-6 md:px-10">

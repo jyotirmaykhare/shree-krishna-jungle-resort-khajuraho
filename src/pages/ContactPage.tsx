@@ -36,7 +36,7 @@ export default function ContactPage() {
         eyebrow="Get in Touch"
         title="Contact & Reservations"
         subtitle="Speak directly with our front desk team in Khajuraho for rooms, weddings, dining, and group inquiries."
-        image="/media/resort-wide-bluehour.jpg"
+        image="/media/resort/reception-night-glow.jpg"
       />
 
       <section className="section-spacing bg-sand px-6 md:px-10">

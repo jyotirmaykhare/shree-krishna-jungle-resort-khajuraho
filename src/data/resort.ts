@@ -10,11 +10,15 @@ export const RESORT = {
   phoneHref: "tel:+916232781184",
   whatsappNumber: "916232781184",
   email: "reservations@shrikrishnajungleresort.com",
-  mapsSearchUrl:
-    "https://www.google.com/maps/search/?api=1&query=Shri%20Krishna%20Jungle%20Resort%2C%20Gandhi%20Chowk%2C%20By%20Pass%20Road%2C%20Sevagram%2C%20Khajuraho%2C%20MP%20471606",
+  coordinates: {
+    lat: 24.8418403,
+    lng: 79.9286044,
+    dms: `24°50'30.6"N 79°55'43.0"E`,
+  },
+  mapsSearchUrl: "https://maps.app.goo.gl/WQLnsDzdc4C8BXXQ9",
   mapsEmbedUrl:
     (import.meta.env.VITE_MAPS_EMBED_URL as string | undefined) ||
-    "https://www.google.com/maps?q=Shri+Krishna+Jungle+Resort+Gandhi+Chowk+By+Pass+Road+Sevagram+Khajuraho+MP+471606&output=embed",
+    "https://www.google.com/maps?q=24.8418403,79.9286044&z=17&output=embed",
   gaId: (import.meta.env.VITE_GA_ID as string | undefined) || "",
   socials: {
     instagram: "https://instagram.com",

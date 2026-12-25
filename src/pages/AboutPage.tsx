@@ -43,7 +43,7 @@ export default function AboutPage() {
         eyebrow="Our Story"
         title="Rooted in Khajuraho's Quiet Grace"
         subtitle="Built around a sunlit lawn and framed by red-and-cream heritage balconies, Shri Krishna Jungle Resort blends Bundelkhandi warmth with timeless celebration spaces."
-        image="/media/resort-courtyard-hero.jpg"
+        image="/media/resort/resort-facade-sunny.jpg"
       />
 
       {/* Story Split */}
@@ -51,8 +51,8 @@ export default function AboutPage() {
         <div className="mx-auto grid max-w-7xl grid-cols-1 gap-12 lg:grid-cols-2 lg:items-center">
           <div className="overflow-hidden rounded-xl shadow-xl shadow-[#1F2A24]/12 aspect-[4/3]">
             <img
-              src="/media/resort-courtyard-hero.jpg"
-              alt="Red-and-cream balconies overlooking the lawn"
+              src="/media/resort/cottages-terracotta-stairs.jpg"
+              alt="Red-and-cream cottages with terracotta baluster stairs at Shri Krishna Jungle Resort"
               className="h-full w-full object-cover"
             />
           </div>
