@@ -3,10 +3,14 @@ import { ArrowLeft, ShieldCheck } from "lucide-react";
 import { Link, Navigate } from "react-router-dom";
 import { RESORT } from "../data/resort";
 
+const HAS_CLERK_KEY = Boolean(
+  (import.meta.env.VITE_CLERK_PUBLISHABLE_KEY as string | undefined)?.trim()
+);
+
 export default function ClerkLoginPage() {
   const { isLoaded, isSignedIn } = useAuth();
 
-  if (isLoaded && isSignedIn) {
+  if (HAS_CLERK_KEY && isLoaded && isSignedIn) {
     return <Navigate to="/admin" replace />;
   }
 
@@ -31,26 +35,38 @@ export default function ClerkLoginPage() {
         </p>
       </div>
 
-      <SignIn
-        routing="path"
-        path="/admin/login"
-        forceRedirectUrl="/admin"
-        appearance={{
-          variables: {
-            colorPrimary: "#9E3B2B",
-            colorBackground: "#F3ECE0",
-            colorForeground: "#1C261F",
-            colorMutedForeground: "#53493E",
-            colorInput: "#FAF6EF",
-            colorInputForeground: "#1C261F",
-            borderRadius: "0.75rem",
-          },
-          elements: {
-            card: "shadow-[0_24px_60px_-24px_rgba(45,32,18,0.28)] border border-[#704E2A]/25",
-            formButtonPrimary: "hover:bg-[#7E2D20] uppercase tracking-wider text-xs",
-          },
-        }}
-      />
+      {HAS_CLERK_KEY ? (
+        <SignIn
+          routing="path"
+          path="/admin/login"
+          forceRedirectUrl="/admin"
+          appearance={{
+            variables: {
+              colorPrimary: "#9E3B2B",
+              colorBackground: "#F3ECE0",
+              colorForeground: "#1C261F",
+              colorMutedForeground: "#53493E",
+              colorInput: "#FAF6EF",
+              colorInputForeground: "#1C261F",
+              borderRadius: "0.75rem",
+            },
+            elements: {
+              card: "shadow-[0_24px_60px_-24px_rgba(45,32,18,0.28)] border border-[#704E2A]/25",
+              formButtonPrimary: "hover:bg-[#7E2D20] uppercase tracking-wider text-xs",
+            },
+          }}
+        />
+      ) : (
+        <div className="w-full max-w-md border border-[#9E3B2B]/35 bg-[#F3ECE0] p-6 text-center shadow-[0_24px_60px_-24px_rgba(45,32,18,0.22)]">
+          <p className="text-sm font-medium text-[#1C261F]">
+            Clerk authentication key is not configured for this deployment.
+          </p>
+          <p className="mt-2 text-xs leading-relaxed text-[#53493E]">
+            Add <code className="rounded bg-[#E8DFD0] px-1.5 py-0.5 text-[#9E3B2B]">VITE_CLERK_PUBLISHABLE_KEY</code> in{" "}
+            <strong>Vercel → Project Settings → Environment Variables</strong>, then redeploy.
+          </p>
+        </div>
+      )}
     </div>
   );
 }
