@@ -22,7 +22,7 @@ export const RESORT = {
   gaId: (import.meta.env.VITE_GA_ID as string | undefined) || "",
   socials: {
     instagram: "https://instagram.com",
-    facebook: "https://facebook.com",
+    facebook: "https://www.facebook.com/people/Shreekrishnajungleresort-Hoteljungleresortkhajuraho/61555825492307/",
     whatsapp: "https://wa.me/916232781184",
   },
   googleReviews: {
