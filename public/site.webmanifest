@@ -1,0 +1,22 @@
+{
+  "name": "Shri Krishna Jungle Resort",
+  "short_name": "Shri Krishna",
+  "description": "A serene heritage jungle resort in Khajuraho offering cottage duplex stays, pure vegetarian dining, and open-air destination weddings near the UNESCO temples.",
+  "start_url": "/",
+  "display": "standalone",
+  "theme_color": "#1B4332",
+  "background_color": "#FFFFFF",
+  "icons": [
+    {
+      "src": "/favicon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/favicon.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
