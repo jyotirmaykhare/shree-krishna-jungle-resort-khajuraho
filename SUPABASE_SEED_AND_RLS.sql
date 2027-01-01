@@ -160,3 +160,53 @@ stable
 as $$
   select now() <= '2027-01-01 23:59:59+05:30'::timestamptz;
 $$;
+
+-- ============================================================================
+-- CLERK THIRD-PARTY AUTH SUPPORT & LIVE FRONT DESK REALTIME SYNC
+-- Run after enabling Supabase Dashboard -> Authentication -> Third-Party Auth -> Clerk
+-- ============================================================================
+create or replace function public.is_staff()
+returns boolean
+language sql
+stable
+security definer
+set search_path = public
+as $$
+  select exists (
+    select 1
+    from public.staff_allowlist s
+    where s.is_active = true
+      and (
+        (
+          coalesce(auth.email(), auth.jwt() ->> 'email', '') <> ''
+          and lower(s.email) = lower(coalesce(auth.email(), auth.jwt() ->> 'email'))
+        )
+        or (
+          coalesce(auth.jwt() ->> 'phone', '') <> ''
+          and s.phone = (
+            case
+              when (auth.jwt() ->> 'phone') like '+%' then auth.jwt() ->> 'phone'
+              else '+' || (auth.jwt() ->> 'phone')
+            end
+          )
+        )
+      )
+  );
+$$;
+
+-- Ensure upcoming website entries stream live into /admin (Front Desk)
+do $$
+begin
+  if not exists (
+    select 1 from pg_publication_tables
+    where pubname = 'supabase_realtime' and schemaname = 'public' and tablename = 'bookings'
+  ) then
+    alter publication supabase_realtime add table public.bookings;
+  end if;
+  if not exists (
+    select 1 from pg_publication_tables
+    where pubname = 'supabase_realtime' and schemaname = 'public' and tablename = 'enquiries'
+  ) then
+    alter publication supabase_realtime add table public.enquiries;
+  end if;
+end $$;

@@ -301,10 +301,12 @@ export default function EnquiriesPipeline({
                 <tr>
                   <td colSpan={5} className="px-6 py-12 text-center">
                     <p className="font-serif text-xl text-[#1B4332]">
-                      All caught up
+                      {enquiries.length === 0 ? "No guest enquiries yet" : "All caught up"}
                     </p>
                     <p className="mt-1 text-sm text-[#6E6A61]">
-                      No guest enquiries waiting for a reply right now.
+                      {enquiries.length === 0
+                        ? "New website enquiries will appear here automatically."
+                        : "No guest enquiries waiting for a reply right now."}
                     </p>
                   </td>
                 </tr>
@@ -407,9 +409,13 @@ export default function EnquiriesPipeline({
 
         {filtered.length === 0 && (
           <div className="rounded-2xl border border-[#E7E1D5] bg-[#FFFFFF] px-5 py-10 text-center shadow-[0_2px_14px_rgba(27,67,50,0.03)]">
-            <p className="font-serif text-xl text-[#1B4332]">All caught up</p>
+            <p className="font-serif text-xl text-[#1B4332]">
+              {enquiries.length === 0 ? "No guest enquiries yet" : "All caught up"}
+            </p>
             <p className="mt-1 text-sm text-[#6E6A61]">
-              No guest enquiries waiting for a reply right now.
+              {enquiries.length === 0
+                ? "New website enquiries will appear here automatically."
+                : "No guest enquiries waiting for a reply right now."}
             </p>
           </div>
         )}

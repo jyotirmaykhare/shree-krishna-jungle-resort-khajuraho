@@ -1,12 +1,16 @@
-import { useCallback, useEffect, useRef, useState } from "react";
-import { UserButton } from "@clerk/react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { UserButton, useAuth } from "@clerk/react";
 import { ArrowUpRight, RefreshCw } from "lucide-react";
 import SEO from "../components/SEO";
 import BookingsLedger from "./BookingsLedger";
 import EnquiriesPipeline from "./EnquiriesPipeline";
 import RoomsPackagesCMS from "./RoomsPackagesCMS";
 import QuotesReports from "./QuotesReports";
-import { isSupabaseConfigured, supabase } from "../lib/supabase";
+import {
+  createClerkSupabaseClient,
+  isSupabaseConfigured,
+  supabase as publicSupabase,
+} from "../lib/supabase";
 import type {
   BookingStatus,
   DbBooking,
@@ -14,12 +18,7 @@ import type {
   DbPackage,
   DbRoom,
 } from "../lib/adminTypes";
-import {
-  DEMO_BOOKINGS,
-  DEMO_ENQUIRIES,
-  DEMO_PACKAGES,
-  DEMO_ROOMS,
-} from "../lib/demoData";
+import { DEMO_PACKAGES, DEMO_ROOMS } from "../lib/demoData";
 import {
   BOOKING_STATUS_META,
   ENQUIRY_STATUS_META,
@@ -33,18 +32,24 @@ type EnquiryQuickFilter = "all" | "needs_reply" | "confirmed" | "closed";
 type EnquiryKindFilter = "all" | "room" | "wedding_event" | "wedding" | "event" | "festival" | "general";
 
 export default function AdminDashboard() {
+  const { getToken } = useAuth();
+
+  // Authenticated staff client sends fresh Clerk JWT so RLS `public.is_staff()` passes
+  const staffSupabase = useMemo(
+    () => createClerkSupabaseClient(() => getToken()),
+    [getToken]
+  );
+
   const [activeTab, setActiveTab] = useState<AdminTab>("bookings");
   const [rooms, setRooms] = useState<DbRoom[]>(DEMO_ROOMS);
   const [packages, setPackages] = useState<DbPackage[]>(DEMO_PACKAGES);
-  const [bookings, setBookings] = useState<DbBooking[]>(DEMO_BOOKINGS);
-  const [enquiries, setEnquiries] = useState<DbEnquiry[]>(DEMO_ENQUIRIES);
+  const [bookings, setBookings] = useState<DbBooking[]>([]);
+  const [enquiries, setEnquiries] = useState<DbEnquiry[]>([]);
 
-  const [isLoading, setIsLoading] = useState<boolean>(isSupabaseConfigured && Boolean(supabase));
+  const [isLoading, setIsLoading] = useState<boolean>(isSupabaseConfigured && Boolean(staffSupabase));
   const [isRefreshing, setIsRefreshing] = useState(false);
-  const [loadError, setLoadError] = useState<string | null>(null);
-  const [usingLocalPreview, setUsingLocalPreview] = useState<boolean>(
-    !(isSupabaseConfigured && Boolean(supabase))
-  );
+  const [isLiveConnected, setIsLiveConnected] = useState(false);
+  const [syncNotice, setSyncNotice] = useState<string | null>(null);
 
   const [bookingFilter, setBookingFilter] = useState<BookingQuickFilter>("all");
   const [enquiryStatusFilter, setEnquiryStatusFilter] = useState<EnquiryQuickFilter>("all");
@@ -58,60 +63,145 @@ export default function AdminDashboard() {
     setToast({ message, tone });
   }, []);
 
-  const fetchAll = useCallback(async (isManualRefresh = false) => {
-    if (!isSupabaseConfigured || !supabase) {
-      setIsLoading(false);
-      setIsRefreshing(false);
-      return;
-    }
+  const fetchAll = useCallback(
+    async (mode: "initial" | "manual" | "background" = "initial") => {
+      if (!isSupabaseConfigured || !staffSupabase) {
+        setIsLoading(false);
+        setIsRefreshing(false);
+        setIsLiveConnected(false);
+        setSyncNotice("Live guest records aren't connected for this link yet.");
+        return;
+      }
 
-    if (isManualRefresh) {
-      setIsRefreshing(true);
-    } else {
-      setIsLoading(true);
-    }
-    setLoadError(null);
+      if (mode === "manual") setIsRefreshing(true);
+      if (mode === "initial") setIsLoading(true);
 
-    try {
-      const [p, b, e] = await Promise.all([
-        supabase.from("packages").select("*").order("category"),
-        supabase.from("bookings").select("*").order("created_at", { ascending: false }),
-        supabase.from("enquiries").select("*").order("created_at", { ascending: false }),
-      ]);
+      try {
+        // Load public packages via anon client so catalog always succeeds
+        const packagesPromise = (publicSupabase ?? staffSupabase)
+          .from("packages")
+          .select("*")
+          .order("category");
 
-      if (p.error || b.error || e.error) {
-        setUsingLocalPreview(true);
-        setLoadError("Couldn't load live bookings right now. Showing saved fallback entries.");
-      } else {
-        // Room tariffs are hardcoded via DEMO_ROOMS across the site to preserve approved pricing.
+        const [p, b, e] = await Promise.all([
+          packagesPromise,
+          staffSupabase.from("bookings").select("*").order("created_at", { ascending: false }),
+          staffSupabase.from("enquiries").select("*").order("created_at", { ascending: false }),
+        ]);
+
+        // Room tariffs stay synced with the resort's approved hardcoded Cottage Duplex rates.
         if (p.data && p.data.length > 0) setPackages(p.data as DbPackage[]);
 
-        const hasLiveBookings = Boolean(b.data && b.data.length > 0);
-        const hasLiveEnquiries = Boolean(e.data && e.data.length > 0);
-        if (hasLiveBookings) setBookings(b.data as DbBooking[]);
-        if (hasLiveEnquiries) setEnquiries(e.data as DbEnquiry[]);
-
-        setUsingLocalPreview(!hasLiveBookings && !hasLiveEnquiries);
-        if (isManualRefresh) {
-          showToast(
-            hasLiveBookings || hasLiveEnquiries
-              ? "Front Desk is up to date"
-              : "Showing saved sample entries right now"
+        if (b.error || e.error) {
+          setIsLiveConnected(false);
+          setSyncNotice(
+            "Live guest sync needs Clerk connected inside Supabase Authentication before upcoming entries can load here."
           );
+          if (mode === "manual") {
+            showToast("Live guest sync isn't connected yet.", "error");
+          }
+        } else {
+          setBookings((b.data as DbBooking[]) || []);
+          setEnquiries((e.data as DbEnquiry[]) || []);
+          setSyncNotice(null);
+          if (mode === "manual") {
+            showToast("Front Desk is up to date");
+          }
         }
+      } catch {
+        setIsLiveConnected(false);
+        setSyncNotice("Couldn't reach live guest records right now. Tap Refresh to try again.");
+      } finally {
+        setIsLoading(false);
+        setIsRefreshing(false);
       }
-    } catch {
-      setUsingLocalPreview(true);
-      setLoadError("Couldn't load live bookings right now. Showing saved fallback entries.");
-    } finally {
-      setIsLoading(false);
-      setIsRefreshing(false);
-    }
-  }, [showToast]);
+    },
+    [staffSupabase, showToast]
+  );
 
+  // Initial load + automatic focus refresh + gentle 60s background sync
   useEffect(() => {
-    void fetchAll(false);
+    void fetchAll("initial");
+
+    const onVisibility = () => {
+      if (document.visibilityState === "visible") {
+        void fetchAll("background");
+      }
+    };
+    document.addEventListener("visibilitychange", onVisibility);
+
+    const interval = window.setInterval(() => {
+      if (document.visibilityState === "visible") {
+        void fetchAll("background");
+      }
+    }, 60000);
+
+    return () => {
+      document.removeEventListener("visibilitychange", onVisibility);
+      window.clearInterval(interval);
+    };
   }, [fetchAll]);
+
+  // Realtime live updates for every new upcoming booking & website enquiry
+  useEffect(() => {
+    if (!isSupabaseConfigured || !staffSupabase) return;
+
+    const channel = staffSupabase
+      .channel("front-desk-live")
+      .on(
+        "postgres_changes",
+        { event: "*", schema: "public", table: "bookings" },
+        (payload) => {
+          if (payload.eventType === "INSERT") {
+            const incoming = payload.new as DbBooking;
+            setBookings((prev) =>
+              prev.some((row) => row.id === incoming.id) ? prev : [incoming, ...prev]
+            );
+            showToast(`New booking received from ${incoming.guest_name}`);
+          } else if (payload.eventType === "UPDATE") {
+            const updated = payload.new as DbBooking;
+            setBookings((prev) =>
+              prev.map((row) => (row.id === updated.id ? updated : row))
+            );
+          } else if (payload.eventType === "DELETE") {
+            const removedId = (payload.old as { id?: string })?.id;
+            if (removedId) {
+              setBookings((prev) => prev.filter((row) => row.id !== removedId));
+            }
+          }
+        }
+      )
+      .on(
+        "postgres_changes",
+        { event: "*", schema: "public", table: "enquiries" },
+        (payload) => {
+          if (payload.eventType === "INSERT") {
+            const incoming = payload.new as DbEnquiry;
+            setEnquiries((prev) =>
+              prev.some((row) => row.id === incoming.id) ? prev : [incoming, ...prev]
+            );
+            showToast(`New enquiry received from ${incoming.name}`);
+          } else if (payload.eventType === "UPDATE") {
+            const updated = payload.new as DbEnquiry;
+            setEnquiries((prev) =>
+              prev.map((row) => (row.id === updated.id ? updated : row))
+            );
+          } else if (payload.eventType === "DELETE") {
+            const removedId = (payload.old as { id?: string })?.id;
+            if (removedId) {
+              setEnquiries((prev) => prev.filter((row) => row.id !== removedId));
+            }
+          }
+        }
+      )
+      .subscribe((status) => {
+        setIsLiveConnected(status === "SUBSCRIBED");
+      });
+
+    return () => {
+      void staffSupabase.removeChannel(channel);
+    };
+  }, [staffSupabase, showToast]);
 
   const scrollToList = () => {
     window.setTimeout(() => {
@@ -123,76 +213,61 @@ export default function AdminDashboard() {
     payload: Omit<DbBooking, "id" | "created_at">,
     existingId?: string
   ) => {
-    let savedRemotely = false;
-    let remoteError = false;
-    if (supabase) {
-      try {
-        if (existingId && !existingId.startsWith("bk-") && !existingId.startsWith("local-") && !existingId.startsWith("imp-")) {
-          const { data, error } = await supabase
-            .from("bookings")
-            .update(payload)
-            .eq("id", existingId)
-            .select()
-            .single();
-          if (data && !error) {
-            setBookings((prev) => prev.map((b) => (b.id === existingId ? (data as DbBooking) : b)));
-            savedRemotely = true;
-          } else {
-            remoteError = true;
-          }
-        } else if (!existingId) {
-          const { data, error } = await supabase.from("bookings").insert(payload).select().single();
-          if (data && !error) {
-            setBookings((prev) => [data as DbBooking, ...prev]);
-            savedRemotely = true;
-          } else {
-            remoteError = true;
-          }
-        }
-      } catch {
-        remoteError = true;
-      }
-    }
-
-    if (savedRemotely) {
-      showToast(
-        existingId
-          ? `Booking updated for ${payload.guest_name}`
-          : `Booking added for ${payload.guest_name}`
-      );
+    if (!staffSupabase) {
+      showToast("Live guest records aren't connected yet.", "error");
       return;
     }
 
-    if (existingId) {
-      setBookings((prev) => prev.map((b) => (b.id === existingId ? { ...b, ...payload } : b)));
-    } else {
-      setBookings((prev) => [
-        { ...payload, id: `local-${Date.now()}`, created_at: new Date().toISOString() },
-        ...prev,
-      ]);
+    try {
+      if (existingId) {
+        const { data, error } = await staffSupabase
+          .from("bookings")
+          .update(payload)
+          .eq("id", existingId)
+          .select()
+          .single();
+        if (error || !data) {
+          showToast("Couldn't save this booking right now. Please try again.", "error");
+          return;
+        }
+        setBookings((prev) =>
+          prev.map((b) => (b.id === existingId ? (data as DbBooking) : b))
+        );
+        showToast(`Booking updated for ${payload.guest_name}`);
+      } else {
+        const { data, error } = await staffSupabase
+          .from("bookings")
+          .insert(payload)
+          .select()
+          .single();
+        if (error || !data) {
+          showToast("Couldn't add this booking right now. Please try again.", "error");
+          return;
+        }
+        const saved = data as DbBooking;
+        setBookings((prev) => (prev.some((b) => b.id === saved.id) ? prev : [saved, ...prev]));
+        showToast(`Booking added for ${payload.guest_name}`);
+      }
+    } catch {
+      showToast("Couldn't save this booking right now. Please try again.", "error");
     }
-    showToast(
-      remoteError
-        ? `Updated ${payload.guest_name} for this session only`
-        : existingId
-          ? `Booking updated for ${payload.guest_name}`
-          : `Booking added for ${payload.guest_name}`,
-      remoteError ? "error" : "success"
-    );
   };
 
   const updateBookingStatus = async (id: string, status: BookingStatus) => {
+    if (!staffSupabase) {
+      showToast("Live guest records aren't connected yet.", "error");
+      return;
+    }
+
     const target = bookings.find((b) => b.id === id);
     const previous = bookings;
     setBookings((prev) => prev.map((b) => (b.id === id ? { ...b, status } : b)));
 
-    if (supabase && !id.startsWith("bk-") && !id.startsWith("local-") && !id.startsWith("imp-")) {
-      const { error } = await supabase.from("bookings").update({ status }).eq("id", id);
-      if (error) {
-        setBookings(previous);
-        showToast("Couldn't update that stay. Please try again.", "error");
-        return;
-      }
+    const { error } = await staffSupabase.from("bookings").update({ status }).eq("id", id);
+    if (error) {
+      setBookings(previous);
+      showToast("Couldn't update that stay. Please try again.", "error");
+      return;
     }
 
     const label = BOOKING_STATUS_META[status].label;
@@ -206,40 +281,43 @@ export default function AdminDashboard() {
   };
 
   const bulkImportBookings = async (rows: Omit<DbBooking, "id" | "created_at">[]) => {
-    if (supabase) {
-      const { data, error } = await supabase.from("bookings").insert(rows).select();
-      if (data && !error) {
-        setBookings((prev) => [...(data as DbBooking[]), ...prev]);
-        showToast(`Added ${data.length} past register ${data.length === 1 ? "stay" : "stays"}`);
-        return;
-      }
+    if (!staffSupabase) {
+      showToast("Live guest records aren't connected yet.", "error");
+      return;
     }
-    const created: DbBooking[] = rows.map((r, idx) => ({
-      ...r,
-      id: `imp-${Date.now()}-${idx}`,
-      created_at: new Date().toISOString(),
-    }));
-    setBookings((prev) => [...created, ...prev]);
-    showToast(
-      `Added ${created.length} past register ${created.length === 1 ? "stay" : "stays"} for this session`
-    );
+
+    const { data, error } = await staffSupabase.from("bookings").insert(rows).select();
+    if (error || !data) {
+      showToast("Couldn't import past register rows right now.", "error");
+      return;
+    }
+    const inserted = data as DbBooking[];
+    setBookings((prev) => {
+      const existingIds = new Set(prev.map((row) => row.id));
+      const fresh = inserted.filter((row) => !existingIds.has(row.id));
+      return [...fresh, ...prev];
+    });
+    showToast(`Added ${inserted.length} past register ${inserted.length === 1 ? "stay" : "stays"}`);
   };
 
   const updateEnquiry = async (
     id: string,
     patch: Partial<Pick<DbEnquiry, "status" | "assigned_quote_inr">>
   ) => {
+    if (!staffSupabase) {
+      showToast("Live guest records aren't connected yet.", "error");
+      return;
+    }
+
     const target = enquiries.find((e) => e.id === id);
     const previous = enquiries;
     setEnquiries((prev) => prev.map((e) => (e.id === id ? { ...e, ...patch } : e)));
 
-    if (supabase && !id.startsWith("enq-")) {
-      const { error } = await supabase.from("enquiries").update(patch).eq("id", id);
-      if (error) {
-        setEnquiries(previous);
-        showToast("Couldn't update that enquiry. Please try again.", "error");
-        return;
-      }
+    const { error } = await staffSupabase.from("enquiries").update(patch).eq("id", id);
+    if (error) {
+      setEnquiries(previous);
+      showToast("Couldn't update that enquiry. Please try again.", "error");
+      return;
     }
 
     if (patch.status) {
@@ -259,9 +337,8 @@ export default function AdminDashboard() {
   };
 
   const saveRoom = async (payload: Omit<DbRoom, "id">, existingId?: string) => {
-    let remoteError = false;
-    if (supabase && existingId && !existingId.startsWith("room-")) {
-      const { data, error } = await supabase
+    if (staffSupabase && existingId && !existingId.startsWith("room-")) {
+      const { data, error } = await staffSupabase
         .from("rooms")
         .update(payload)
         .eq("id", existingId)
@@ -272,36 +349,30 @@ export default function AdminDashboard() {
         showToast(`Changes saved for ${payload.name}`);
         return;
       }
-      remoteError = Boolean(error);
-    } else if (supabase && !existingId) {
-      const { data, error } = await supabase.from("rooms").insert(payload).select().single();
+      showToast("Couldn't update that room right now. Please try again.", "error");
+      return;
+    }
+    if (staffSupabase && !existingId) {
+      const { data, error } = await staffSupabase.from("rooms").insert(payload).select().single();
       if (data && !error) {
         setRooms((prev) => [...prev, data as DbRoom]);
         showToast(`${payload.name} added`);
         return;
       }
-      remoteError = Boolean(error);
+      showToast("Couldn't add that room right now. Please try again.", "error");
+      return;
     }
 
     if (existingId) {
       setRooms((prev) => prev.map((r) => (r.id === existingId ? { ...r, ...payload } : r)));
-    } else {
-      setRooms((prev) => [...prev, { ...payload, id: `room-${Date.now()}` }]);
+      showToast(`Updated ${payload.name} for this session`);
     }
-    showToast(
-      remoteError
-        ? `Updated ${payload.name} for this session only`
-        : existingId
-          ? `Changes saved for ${payload.name}`
-          : `${payload.name} added`,
-      remoteError ? "error" : "success"
-    );
   };
 
   const deleteRoom = async (id: string) => {
     const target = rooms.find((r) => r.id === id);
-    if (supabase && !id.startsWith("room-")) {
-      const { error } = await supabase.from("rooms").delete().eq("id", id);
+    if (staffSupabase && !id.startsWith("room-")) {
+      const { error } = await staffSupabase.from("rooms").delete().eq("id", id);
       if (error) {
         showToast("Couldn't remove that room right now. Please try again.", "error");
         return;
@@ -312,9 +383,8 @@ export default function AdminDashboard() {
   };
 
   const savePackage = async (payload: Omit<DbPackage, "id">, existingId?: string) => {
-    let remoteError = false;
-    if (supabase && existingId && !existingId.startsWith("pkg-")) {
-      const { data, error } = await supabase
+    if (staffSupabase && existingId && !existingId.startsWith("pkg-")) {
+      const { data, error } = await staffSupabase
         .from("packages")
         .update(payload)
         .eq("id", existingId)
@@ -325,36 +395,34 @@ export default function AdminDashboard() {
         showToast(`Changes saved for ${payload.title}`);
         return;
       }
-      remoteError = Boolean(error);
-    } else if (supabase && !existingId) {
-      const { data, error } = await supabase.from("packages").insert(payload).select().single();
+      showToast("Couldn't update that package right now. Please try again.", "error");
+      return;
+    }
+    if (staffSupabase && !existingId) {
+      const { data, error } = await staffSupabase
+        .from("packages")
+        .insert(payload)
+        .select()
+        .single();
       if (data && !error) {
         setPackages((prev) => [...prev, data as DbPackage]);
         showToast(`${payload.title} added`);
         return;
       }
-      remoteError = Boolean(error);
+      showToast("Couldn't add that package right now. Please try again.", "error");
+      return;
     }
 
     if (existingId) {
       setPackages((prev) => prev.map((p) => (p.id === existingId ? { ...p, ...payload } : p)));
-    } else {
-      setPackages((prev) => [...prev, { ...payload, id: `pkg-${Date.now()}` }]);
+      showToast(`Updated ${payload.title} for this session`);
     }
-    showToast(
-      remoteError
-        ? `Updated ${payload.title} for this session only`
-        : existingId
-          ? `Changes saved for ${payload.title}`
-          : `${payload.title} added`,
-      remoteError ? "error" : "success"
-    );
   };
 
   const deletePackage = async (id: string) => {
     const target = packages.find((p) => p.id === id);
-    if (supabase && !id.startsWith("pkg-")) {
-      const { error } = await supabase.from("packages").delete().eq("id", id);
+    if (staffSupabase && !id.startsWith("pkg-")) {
+      const { error } = await staffSupabase.from("packages").delete().eq("id", id);
       if (error) {
         showToast("Couldn't remove that package right now. Please try again.", "error");
         return;
@@ -449,6 +517,12 @@ export default function AdminDashboard() {
               <span className="hidden rounded-full border border-[#E7D8B6] bg-[#FAF6EB] px-2.5 py-0.5 text-[10px] font-medium uppercase tracking-[0.14em] text-[#8E6A28] sm:inline-flex">
                 Front Desk
               </span>
+              {isLiveConnected && !syncNotice && (
+                <span className="hidden items-center gap-1.5 rounded-full border border-[#C3DFCF] bg-[#ECF5F0] px-2.5 py-0.5 text-[10.5px] font-medium text-[#1B4332] md:inline-flex">
+                  <span className="h-1.5 w-1.5 rounded-full bg-[#1B4332]" />
+                  Live
+                </span>
+              )}
             </div>
           </div>
 
@@ -465,12 +539,14 @@ export default function AdminDashboard() {
 
             <button
               type="button"
-              onClick={() => void fetchAll(true)}
+              onClick={() => void fetchAll("manual")}
               disabled={isRefreshing}
               aria-label="Refresh bookings and enquiries"
               className="inline-flex h-9 items-center gap-1.5 rounded-full border border-[#E7E1D5] bg-[#FFFFFF] px-3 text-xs font-medium text-[#2C2A26] transition-colors duration-150 hover:border-[#1B4332] hover:text-[#1B4332] disabled:opacity-60"
             >
-              <RefreshCw className={`h-3.5 w-3.5 ${isRefreshing ? "animate-spin text-[#1B4332]" : ""}`} />
+              <RefreshCw
+                className={`h-3.5 w-3.5 ${isRefreshing ? "animate-spin text-[#1B4332]" : ""}`}
+              />
               <span className="hidden sm:inline">Refresh</span>
             </button>
 
@@ -507,6 +583,8 @@ export default function AdminDashboard() {
                     </strong>{" "}
                     waiting for a reply today.
                   </>
+                ) : bookings.length === 0 && enquiries.length === 0 ? (
+                  "Ready for new guest bookings and website enquiries."
                 ) : (
                   "Everything is up to date — no pending replies right now."
                 )}
@@ -527,7 +605,7 @@ export default function AdminDashboard() {
           </div>
         </section>
 
-        {/* Interactive KPI Strip (Real Data Only) */}
+        {/* Interactive KPI Strip (Live Data Only) */}
         <section
           aria-label="Front Desk Summary"
           className="mt-6 grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4"
@@ -550,7 +628,8 @@ export default function AdminDashboard() {
               {totalNeedsReply}
             </p>
             <p className="mt-1 text-[11px] text-[#6E6A61] group-hover:text-[#1B4332]">
-              {enquiriesNeedingReply} enquiries · {bookingsNeedingReply} stays
+              {enquiriesNeedingReply} {enquiriesNeedingReply === 1 ? "enquiry" : "enquiries"} ·{" "}
+              {bookingsNeedingReply} {bookingsNeedingReply === 1 ? "stay" : "stays"}
             </p>
           </button>
 
@@ -570,7 +649,7 @@ export default function AdminDashboard() {
               {confirmedStays}
             </p>
             <p className="mt-1 text-[11px] text-[#6E6A61] group-hover:text-[#1B4332]">
-              {bookings.length} total room bookings
+              {bookings.length} total room {bookings.length === 1 ? "booking" : "bookings"}
             </p>
           </button>
 
@@ -615,30 +694,19 @@ export default function AdminDashboard() {
           </button>
         </section>
 
-        {/* Plain-English Error / Preview Notice */}
-        {loadError ? (
-          <div className="mt-6 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[#F2C9C2] bg-[#FDF0EE] px-4 py-3 text-sm text-[#9B3B2E]">
-            <span>{loadError}</span>
+        {/* Plain-English Live Connection Notice (only shown if needed) */}
+        {syncNotice && (
+          <div className="mt-6 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[#F2C9C2] bg-[#FDF0EE] px-4 py-3 text-xs sm:text-sm text-[#9B3B2E]">
+            <span>{syncNotice}</span>
             <button
               type="button"
-              onClick={() => void fetchAll(true)}
+              onClick={() => void fetchAll("manual")}
               className="rounded-lg border border-[#F2C9C2] bg-[#FFFFFF] px-3 py-1.5 text-xs font-medium text-[#9B3B2E] transition-colors hover:bg-[#FAF8F4]"
             >
               Try Again
             </button>
           </div>
-        ) : usingLocalPreview && !isLoading ? (
-          <div className="mt-6 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[#E7D8B6] bg-[#FAF6EB] px-4 py-2.5 text-xs text-[#7D5E23]">
-            <span>Showing saved sample entries while live bookings aren&apos;t connected yet.</span>
-            <button
-              type="button"
-              onClick={() => void fetchAll(true)}
-              className="font-medium underline underline-offset-4 hover:text-[#1B4332]"
-            >
-              Check again
-            </button>
-          </div>
-        ) : null}
+        )}
 
         {/* Calm Flat Navigation Tabs */}
         <div ref={listSectionRef} className="mt-8 scroll-mt-20">
