@@ -65,7 +65,11 @@ export default function NewYearOfferRibbon() {
           style={{
             left: "max(1rem, env(safe-area-inset-left))",
           }}
-          className="fixed bottom-[4.75rem] min-[420px]:bottom-[max(1rem,env(safe-area-inset-bottom))] z-40"
+          className={`fixed z-40 ${
+            pathname === "/rooms"
+              ? "bottom-[5.25rem] lg:bottom-[max(1rem,env(safe-area-inset-bottom))]"
+              : "bottom-[4.75rem] min-[420px]:bottom-[max(1rem,env(safe-area-inset-bottom))]"
+          }`}
         >
           <div className="group flex items-center border border-[#C5A059]/55 bg-[#FAF7F2]/94 shadow-[0_10px_30px_rgba(27,67,50,0.16)] backdrop-blur-md transition-all duration-300 hover:border-[#1B4332]/70 hover:bg-[#FAF7F2]">
             <button

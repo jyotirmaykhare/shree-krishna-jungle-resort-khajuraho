@@ -90,10 +90,11 @@ export default function Hero() {
       />
 
       <div className="absolute inset-x-0 bottom-0 z-10 px-5 pb-7 sm:px-8 sm:pb-12 md:px-10 md:pb-14">
-        <div className="mx-auto flex max-w-7xl flex-col gap-4 md:flex-row md:items-end md:justify-between">
+        <div className="mx-auto flex max-w-7xl flex-col gap-4 md:flex-row md:items-end md:justify-between lg:pr-36">
           <div className="max-w-2xl text-[#FAF6EF]">
-            <p className="text-[10px] font-medium uppercase tracking-[0.34em] text-[#E7C658]">
-              Khajuraho · Near Panna National Park
+            <p className="text-[10px] font-medium uppercase tracking-[0.22em] text-[#E7C658] sm:tracking-[0.34em]">
+              <span className="sm:hidden">Khajuraho · Madhya Pradesh</span>
+              <span className="hidden sm:inline">Khajuraho · Near Panna National Park</span>
             </p>
             <p className="mt-1.5 font-serif text-2xl font-light leading-tight tracking-tight text-[#FAF6EF] sm:text-4xl md:text-5xl">
               Shree Krishna Jungle Resort
