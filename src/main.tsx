@@ -61,6 +61,15 @@ if (!HAS_CLERK_KEY) {
   );
 }
 
+// Recover cleanly if a visitor opens a page mid-deploy and a lazy chunk hash rotated
+window.addEventListener("vite:preloadError", () => {
+  const key = "skjr_chunk_reload_once";
+  if (!sessionStorage.getItem(key)) {
+    sessionStorage.setItem(key, "1");
+    window.location.reload();
+  }
+});
+
 createRoot(document.getElementById("root")!).render(
   <StrictMode>
     <AppErrorBoundary>
