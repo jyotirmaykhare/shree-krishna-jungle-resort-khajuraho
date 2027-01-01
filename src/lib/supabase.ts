@@ -1,16 +1,25 @@
 import { createClient, SupabaseClient } from "@supabase/supabase-js";
 
-const supabaseUrl = (import.meta.env.VITE_SUPABASE_URL as string | undefined) || "";
-const supabaseAnonKey = (import.meta.env.VITE_SUPABASE_ANON_KEY as string | undefined) || "";
+const DEFAULT_SUPABASE_URL = "https://exswumtynjdesouadsgo.supabase.co";
+// Public browser-safe publishable key (protected by Supabase RLS policies — never a secret/service_role key)
+const DEFAULT_SUPABASE_PUBLISHABLE_KEY = "sb_publishable_MKQbswegBWhaYh9wfHkycw_G0G2cgtJ";
 
-export const isSupabaseConfigured = Boolean(
-  supabaseUrl &&
-    supabaseAnonKey &&
-    !supabaseAnonKey.includes("your-supabase-anon-key")
-);
+const supabaseUrl = (
+  (import.meta.env.VITE_SUPABASE_URL as string | undefined) || DEFAULT_SUPABASE_URL
+).trim();
 
-export const SUPABASE_PROJECT_URL =
-  supabaseUrl || "https://exswumtynjdesouadsgo.supabase.co";
+const envAnonKey = (
+  (import.meta.env.VITE_SUPABASE_ANON_KEY as string | undefined) || ""
+).trim();
+
+const supabaseAnonKey =
+  envAnonKey && !envAnonKey.includes("your-supabase-anon-key")
+    ? envAnonKey
+    : DEFAULT_SUPABASE_PUBLISHABLE_KEY;
+
+export const isSupabaseConfigured = Boolean(supabaseUrl && supabaseAnonKey);
+
+export const SUPABASE_PROJECT_URL = supabaseUrl;
 
 // Public anon client — used for public website reads (rooms/packages) and guest enquiry inserts
 export const supabase: SupabaseClient | null = isSupabaseConfigured
