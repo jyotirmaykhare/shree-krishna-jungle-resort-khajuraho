@@ -36,7 +36,7 @@ export default function App() {
         <Routes>
           <Route path="/admin/login/*" element={<ClerkLoginPage />} />
           <Route
-            path="/admin"
+            path="/admin/*"
             element={
               <AdminGuard>
                 <AdminDashboard />

@@ -42,6 +42,9 @@ export default function AdminDashboard() {
   const [isLoading, setIsLoading] = useState<boolean>(isSupabaseConfigured && Boolean(supabase));
   const [isRefreshing, setIsRefreshing] = useState(false);
   const [loadError, setLoadError] = useState<string | null>(null);
+  const [usingLocalPreview, setUsingLocalPreview] = useState<boolean>(
+    !(isSupabaseConfigured && Boolean(supabase))
+  );
 
   const [bookingFilter, setBookingFilter] = useState<BookingQuickFilter>("all");
   const [enquiryStatusFilter, setEnquiryStatusFilter] = useState<EnquiryQuickFilter>("all");
@@ -77,18 +80,29 @@ export default function AdminDashboard() {
       ]);
 
       if (p.error || b.error || e.error) {
-        setLoadError("Couldn't load the latest bookings. Tap Refresh to try again.");
+        setUsingLocalPreview(true);
+        setLoadError("Couldn't load live bookings right now. Showing saved fallback entries.");
       } else {
         // Room tariffs are hardcoded via DEMO_ROOMS across the site to preserve approved pricing.
         if (p.data && p.data.length > 0) setPackages(p.data as DbPackage[]);
-        if (b.data) setBookings(b.data as DbBooking[]);
-        if (e.data) setEnquiries(e.data as DbEnquiry[]);
+
+        const hasLiveBookings = Boolean(b.data && b.data.length > 0);
+        const hasLiveEnquiries = Boolean(e.data && e.data.length > 0);
+        if (hasLiveBookings) setBookings(b.data as DbBooking[]);
+        if (hasLiveEnquiries) setEnquiries(e.data as DbEnquiry[]);
+
+        setUsingLocalPreview(!hasLiveBookings && !hasLiveEnquiries);
         if (isManualRefresh) {
-          showToast("Front Desk is up to date");
+          showToast(
+            hasLiveBookings || hasLiveEnquiries
+              ? "Front Desk is up to date"
+              : "Showing saved sample entries right now"
+          );
         }
       }
     } catch {
-      setLoadError("Couldn't load the latest bookings. Tap Refresh to try again.");
+      setUsingLocalPreview(true);
+      setLoadError("Couldn't load live bookings right now. Showing saved fallback entries.");
     } finally {
       setIsLoading(false);
       setIsRefreshing(false);
@@ -109,43 +123,62 @@ export default function AdminDashboard() {
     payload: Omit<DbBooking, "id" | "created_at">,
     existingId?: string
   ) => {
+    let savedRemotely = false;
+    let remoteError = false;
     if (supabase) {
       try {
-        if (existingId && !existingId.startsWith("bk-") && !existingId.startsWith("local-")) {
-          const { data } = await supabase
+        if (existingId && !existingId.startsWith("bk-") && !existingId.startsWith("local-") && !existingId.startsWith("imp-")) {
+          const { data, error } = await supabase
             .from("bookings")
             .update(payload)
             .eq("id", existingId)
             .select()
             .single();
-          if (data) {
+          if (data && !error) {
             setBookings((prev) => prev.map((b) => (b.id === existingId ? (data as DbBooking) : b)));
-            showToast(`Booking updated for ${payload.guest_name}`);
-            return;
+            savedRemotely = true;
+          } else {
+            remoteError = true;
           }
         } else if (!existingId) {
-          const { data } = await supabase.from("bookings").insert(payload).select().single();
-          if (data) {
+          const { data, error } = await supabase.from("bookings").insert(payload).select().single();
+          if (data && !error) {
             setBookings((prev) => [data as DbBooking, ...prev]);
-            showToast(`Booking added for ${payload.guest_name}`);
-            return;
+            savedRemotely = true;
+          } else {
+            remoteError = true;
           }
         }
       } catch {
-        showToast("Couldn't save right now. Saved locally — please try again.", "error");
+        remoteError = true;
       }
+    }
+
+    if (savedRemotely) {
+      showToast(
+        existingId
+          ? `Booking updated for ${payload.guest_name}`
+          : `Booking added for ${payload.guest_name}`
+      );
+      return;
     }
 
     if (existingId) {
       setBookings((prev) => prev.map((b) => (b.id === existingId ? { ...b, ...payload } : b)));
-      showToast(`Booking updated for ${payload.guest_name}`);
     } else {
       setBookings((prev) => [
         { ...payload, id: `local-${Date.now()}`, created_at: new Date().toISOString() },
         ...prev,
       ]);
-      showToast(`Booking added for ${payload.guest_name}`);
     }
+    showToast(
+      remoteError
+        ? `Updated ${payload.guest_name} for this session only`
+        : existingId
+          ? `Booking updated for ${payload.guest_name}`
+          : `Booking added for ${payload.guest_name}`,
+      remoteError ? "error" : "success"
+    );
   };
 
   const updateBookingStatus = async (id: string, status: BookingStatus) => {
@@ -153,7 +186,7 @@ export default function AdminDashboard() {
     const previous = bookings;
     setBookings((prev) => prev.map((b) => (b.id === id ? { ...b, status } : b)));
 
-    if (supabase && !id.startsWith("bk-") && !id.startsWith("local-")) {
+    if (supabase && !id.startsWith("bk-") && !id.startsWith("local-") && !id.startsWith("imp-")) {
       const { error } = await supabase.from("bookings").update({ status }).eq("id", id);
       if (error) {
         setBookings(previous);
@@ -174,8 +207,8 @@ export default function AdminDashboard() {
 
   const bulkImportBookings = async (rows: Omit<DbBooking, "id" | "created_at">[]) => {
     if (supabase) {
-      const { data } = await supabase.from("bookings").insert(rows).select();
-      if (data) {
+      const { data, error } = await supabase.from("bookings").insert(rows).select();
+      if (data && !error) {
         setBookings((prev) => [...(data as DbBooking[]), ...prev]);
         showToast(`Added ${data.length} past register ${data.length === 1 ? "stay" : "stays"}`);
         return;
@@ -187,7 +220,9 @@ export default function AdminDashboard() {
       created_at: new Date().toISOString(),
     }));
     setBookings((prev) => [...created, ...prev]);
-    showToast(`Added ${created.length} past register ${created.length === 1 ? "stay" : "stays"}`);
+    showToast(
+      `Added ${created.length} past register ${created.length === 1 ? "stay" : "stays"} for this session`
+    );
   };
 
   const updateEnquiry = async (
@@ -224,77 +259,107 @@ export default function AdminDashboard() {
   };
 
   const saveRoom = async (payload: Omit<DbRoom, "id">, existingId?: string) => {
+    let remoteError = false;
     if (supabase && existingId && !existingId.startsWith("room-")) {
-      const { data } = await supabase
+      const { data, error } = await supabase
         .from("rooms")
         .update(payload)
         .eq("id", existingId)
         .select()
         .single();
-      if (data) {
+      if (data && !error) {
         setRooms((prev) => prev.map((r) => (r.id === existingId ? (data as DbRoom) : r)));
         showToast(`Changes saved for ${payload.name}`);
         return;
       }
+      remoteError = Boolean(error);
     } else if (supabase && !existingId) {
-      const { data } = await supabase.from("rooms").insert(payload).select().single();
-      if (data) {
+      const { data, error } = await supabase.from("rooms").insert(payload).select().single();
+      if (data && !error) {
         setRooms((prev) => [...prev, data as DbRoom]);
         showToast(`${payload.name} added`);
         return;
       }
+      remoteError = Boolean(error);
     }
 
     if (existingId) {
       setRooms((prev) => prev.map((r) => (r.id === existingId ? { ...r, ...payload } : r)));
-      showToast(`Changes saved for ${payload.name}`);
     } else {
       setRooms((prev) => [...prev, { ...payload, id: `room-${Date.now()}` }]);
-      showToast(`${payload.name} added`);
     }
+    showToast(
+      remoteError
+        ? `Updated ${payload.name} for this session only`
+        : existingId
+          ? `Changes saved for ${payload.name}`
+          : `${payload.name} added`,
+      remoteError ? "error" : "success"
+    );
   };
 
   const deleteRoom = async (id: string) => {
     const target = rooms.find((r) => r.id === id);
-    if (supabase && !id.startsWith("room-")) await supabase.from("rooms").delete().eq("id", id);
+    if (supabase && !id.startsWith("room-")) {
+      const { error } = await supabase.from("rooms").delete().eq("id", id);
+      if (error) {
+        showToast("Couldn't remove that room right now. Please try again.", "error");
+        return;
+      }
+    }
     setRooms((prev) => prev.filter((r) => r.id !== id));
     showToast(target ? `${target.name} removed` : "Room removed");
   };
 
   const savePackage = async (payload: Omit<DbPackage, "id">, existingId?: string) => {
+    let remoteError = false;
     if (supabase && existingId && !existingId.startsWith("pkg-")) {
-      const { data } = await supabase
+      const { data, error } = await supabase
         .from("packages")
         .update(payload)
         .eq("id", existingId)
         .select()
         .single();
-      if (data) {
+      if (data && !error) {
         setPackages((prev) => prev.map((p) => (p.id === existingId ? (data as DbPackage) : p)));
         showToast(`Changes saved for ${payload.title}`);
         return;
       }
+      remoteError = Boolean(error);
     } else if (supabase && !existingId) {
-      const { data } = await supabase.from("packages").insert(payload).select().single();
-      if (data) {
+      const { data, error } = await supabase.from("packages").insert(payload).select().single();
+      if (data && !error) {
         setPackages((prev) => [...prev, data as DbPackage]);
         showToast(`${payload.title} added`);
         return;
       }
+      remoteError = Boolean(error);
     }
 
     if (existingId) {
       setPackages((prev) => prev.map((p) => (p.id === existingId ? { ...p, ...payload } : p)));
-      showToast(`Changes saved for ${payload.title}`);
     } else {
       setPackages((prev) => [...prev, { ...payload, id: `pkg-${Date.now()}` }]);
-      showToast(`${payload.title} added`);
     }
+    showToast(
+      remoteError
+        ? `Updated ${payload.title} for this session only`
+        : existingId
+          ? `Changes saved for ${payload.title}`
+          : `${payload.title} added`,
+      remoteError ? "error" : "success"
+    );
   };
 
   const deletePackage = async (id: string) => {
     const target = packages.find((p) => p.id === id);
-    if (supabase && !id.startsWith("pkg-")) await supabase.from("packages").delete().eq("id", id);
+    if (supabase && !id.startsWith("pkg-")) {
+      const { error } = await supabase.from("packages").delete().eq("id", id);
+      if (error) {
+        showToast("Couldn't remove that package right now. Please try again.", "error");
+        return;
+      }
+    }
     setPackages((prev) => prev.filter((p) => p.id !== id));
     showToast(target ? `${target.title} removed` : "Package removed");
   };
@@ -550,8 +615,8 @@ export default function AdminDashboard() {
           </button>
         </section>
 
-        {/* Plain-English Error Banner */}
-        {loadError && (
+        {/* Plain-English Error / Preview Notice */}
+        {loadError ? (
           <div className="mt-6 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[#F2C9C2] bg-[#FDF0EE] px-4 py-3 text-sm text-[#9B3B2E]">
             <span>{loadError}</span>
             <button
@@ -562,7 +627,18 @@ export default function AdminDashboard() {
               Try Again
             </button>
           </div>
-        )}
+        ) : usingLocalPreview && !isLoading ? (
+          <div className="mt-6 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[#E7D8B6] bg-[#FAF6EB] px-4 py-2.5 text-xs text-[#7D5E23]">
+            <span>Showing saved sample entries while live bookings aren&apos;t connected yet.</span>
+            <button
+              type="button"
+              onClick={() => void fetchAll(true)}
+              className="font-medium underline underline-offset-4 hover:text-[#1B4332]"
+            >
+              Check again
+            </button>
+          </div>
+        ) : null}
 
         {/* Calm Flat Navigation Tabs */}
         <div ref={listSectionRef} className="mt-8 scroll-mt-20">

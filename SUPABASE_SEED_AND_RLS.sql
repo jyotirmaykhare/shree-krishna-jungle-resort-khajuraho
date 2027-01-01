@@ -4,9 +4,11 @@
 -- https://supabase.com/dashboard/project/exswumtynjdesouadsgo/sql
 -- ============================================================================
 
--- Seed primary developer account first so public.is_staff() passes immediately
+-- Seed primary owner/developer accounts first so public.is_staff() passes immediately
 insert into public.staff_allowlist (email, phone, role, is_active)
-values ('jyotirmaykhare@gmail.com', '+919685032985', 'developer', true)
+values
+  ('jyotirmaykhare@gmail.com', '+919685032985', 'developer', true),
+  ('kharejyotirmay3@gmail.com', '+919685032985', 'admin', true)
 on conflict (email) do update
   set phone = excluded.phone,
       role = excluded.role,
