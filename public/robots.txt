@@ -1,8 +1,30 @@
 User-agent: *
 Allow: /
 Allow: /llms.txt
+Allow: /assets/
 Disallow: /admin
 Disallow: /admin/login
 Disallow: /login
+Disallow: /api/
+
+User-agent: GPTBot
+Allow: /
+Allow: /llms.txt
+Disallow: /admin
+
+User-agent: PerplexityBot
+Allow: /
+Allow: /llms.txt
+Disallow: /admin
+
+User-agent: ClaudeBot
+Allow: /
+Allow: /llms.txt
+Disallow: /admin
+
+User-agent: Google-Extended
+Allow: /
+Allow: /llms.txt
+Disallow: /admin
 
 Sitemap: https://shree-krishna-jungle-resort-khajura.vercel.app/sitemap.xml

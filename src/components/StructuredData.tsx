@@ -1,6 +1,5 @@
 import { useEffect } from "react";
-import { RESORT } from "../data/resort";
-import { SITE_URL, DEFAULT_OG_IMAGE } from "../hooks/usePageMeta";
+import { SITE_URL, DEFAULT_OG_IMAGE, RESORT_NAP } from "../config/seoConfig";
 
 interface JsonLdProps {
   id: string;
@@ -27,14 +26,19 @@ export function JsonLd({ id, schema }: JsonLdProps) {
   return null;
 }
 
+/** Global factual Resort / Hotel / LodgingBusiness entity schema (no unverified ratings). */
 export function buildResortSchema() {
+  const sameAs = [RESORT_NAP.socials.facebook, RESORT_NAP.mapsUrl].filter(
+    (u) => Boolean(u) && !u.endsWith("://instagram.com")
+  );
+
   return {
     "@context": "https://schema.org",
-    "@type": ["Resort", "LodgingBusiness"],
-    name: "Shree Krishna Jungle Resort",
-    alternateName: RESORT.name,
+    "@type": ["Resort", "Hotel", "LodgingBusiness"],
+    name: RESORT_NAP.name,
+    alternateName: RESORT_NAP.alternateName,
     description:
-      "A serene heritage jungle resort in Khajuraho offering cottage duplex stays, pure vegetarian dining, and open-air destination weddings near the UNESCO temples and Panna National Park.",
+      "Heritage cottage duplex resort in Khajuraho offering air-conditioned rooms and suites, pure vegetarian dining, and open-air destination wedding lawns 2.5 km from the UNESCO temples and 25 km from Panna National Park.",
     url: SITE_URL,
     image: [
       DEFAULT_OG_IMAGE,
@@ -42,40 +46,63 @@ export function buildResortSchema() {
       `${SITE_URL}/media/resort/wedding-arch-bluehour.jpg`,
       `${SITE_URL}/media/resort/room-cottage-canopy.jpg`,
     ],
-    telephone: "+91 62327 81184",
-    email: RESORT.email,
-    priceRange: "₹2,000 - ₹6,000",
-    checkinTime: "12:00",
-    checkoutTime: "11:00",
+    telephone: RESORT_NAP.phone,
+    email: RESORT_NAP.email,
+    priceRange: RESORT_NAP.priceRange,
+    checkinTime: RESORT_NAP.checkinTime,
+    checkoutTime: RESORT_NAP.checkoutTime,
     currenciesAccepted: "INR",
     address: {
       "@type": "PostalAddress",
-      streetAddress: "Gandhi Chowk, By Pass Road, Sevagram",
-      addressLocality: "Khajuraho",
-      addressRegion: "Madhya Pradesh",
-      postalCode: "471606",
-      addressCountry: "IN",
+      streetAddress: RESORT_NAP.streetAddress,
+      addressLocality: RESORT_NAP.locality,
+      addressRegion: RESORT_NAP.region,
+      postalCode: RESORT_NAP.postalCode,
+      addressCountry: RESORT_NAP.country,
     },
     geo: {
       "@type": "GeoCoordinates",
-      latitude: RESORT.coordinates.lat,
-      longitude: RESORT.coordinates.lng,
+      latitude: RESORT_NAP.geo.latitude,
+      longitude: RESORT_NAP.geo.longitude,
     },
-    hasMap: RESORT.mapsSearchUrl,
-    aggregateRating: {
-      "@type": "AggregateRating",
-      ratingValue: RESORT.googleReviews.rating,
-      reviewCount: "320",
-    },
+    hasMap: RESORT_NAP.mapsUrl,
     amenityFeature: [
-      { "@type": "LocationFeatureSpecification", name: "Jungle View & Garden Lawns", value: true },
-      { "@type": "LocationFeatureSpecification", name: "Open-Air Wedding & Event Lawn", value: true },
+      { "@type": "LocationFeatureSpecification", name: "Open-Air Wedding & Celebration Lawn", value: true },
+      { "@type": "LocationFeatureSpecification", name: "Garden Courtyard & Lit Walkways", value: true },
       { "@type": "LocationFeatureSpecification", name: "Pure Vegetarian Restaurant", value: true },
       { "@type": "LocationFeatureSpecification", name: "Free Wi-Fi", value: true },
       { "@type": "LocationFeatureSpecification", name: "Free On-Site Parking", value: true },
       { "@type": "LocationFeatureSpecification", name: "Air-Conditioned Cottage Duplex Rooms", value: true },
     ],
-    sameAs: [RESORT.socials.facebook, RESORT.mapsSearchUrl],
+    sameAs,
+  };
+}
+
+/** EventVenue schema for the Weddings & Events page. */
+export function buildEventVenueSchema() {
+  return {
+    "@context": "https://schema.org",
+    "@type": "EventVenue",
+    name: `${RESORT_NAP.name} — Wedding Lawn & Courtyard`,
+    description:
+      "Open-air destination wedding lawn (up to 450 guests), heritage courtyard (up to 180 guests), and indoor banquet hall (up to 150 guests) with pure vegetarian catering and on-site cottage duplex stays in Khajuraho.",
+    url: `${SITE_URL}/weddings-events`,
+    maximumAttendeeCapacity: 450,
+    telephone: RESORT_NAP.phone,
+    image: `${SITE_URL}/media/resort/wedding-arch-bluehour.jpg`,
+    address: {
+      "@type": "PostalAddress",
+      streetAddress: RESORT_NAP.streetAddress,
+      addressLocality: RESORT_NAP.locality,
+      addressRegion: RESORT_NAP.region,
+      postalCode: RESORT_NAP.postalCode,
+      addressCountry: RESORT_NAP.country,
+    },
+    geo: {
+      "@type": "GeoCoordinates",
+      latitude: RESORT_NAP.geo.latitude,
+      longitude: RESORT_NAP.geo.longitude,
+    },
   };
 }
 
@@ -102,7 +129,7 @@ export function buildBreadcrumbSchema(items: { name: string; path: string }[]) {
       "@type": "ListItem",
       position: idx + 1,
       name: item.name,
-      item: `${SITE_URL}${item.path === "/" ? "" : item.path}`,
+      item: `${SITE_URL}${item.path === "/" ? "/" : item.path}`,
     })),
   };
 }
@@ -126,12 +153,12 @@ export function buildBlogPostingSchema(post: {
     keywords: post.keywords.join(", "),
     author: {
       "@type": "Organization",
-      name: "Shree Krishna Jungle Resort",
+      name: RESORT_NAP.name,
       url: SITE_URL,
     },
     publisher: {
       "@type": "Organization",
-      name: "Shree Krishna Jungle Resort",
+      name: RESORT_NAP.name,
       url: SITE_URL,
       logo: {
         "@type": "ImageObject",

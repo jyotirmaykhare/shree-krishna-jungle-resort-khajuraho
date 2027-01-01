@@ -1,13 +1,15 @@
 import { useEffect } from "react";
+import { SITE_URL, DEFAULT_OG_IMAGE } from "../config/seoConfig";
 
-export const SITE_URL = "https://shree-krishna-jungle-resort-khajura.vercel.app";
-export const DEFAULT_OG_IMAGE = `${SITE_URL}/og-image.jpg`;
+export { SITE_URL, DEFAULT_OG_IMAGE };
 
 export interface PageMetaOptions {
   title: string;
   description: string;
   path?: string;
   ogImage?: string;
+  ogType?: "website" | "article";
+  keywords?: string[];
   noIndex?: boolean;
 }
 
@@ -41,11 +43,13 @@ export function usePageMeta({
   description,
   path = "/",
   ogImage = DEFAULT_OG_IMAGE,
+  ogType = "website",
+  keywords,
   noIndex = false,
 }: PageMetaOptions) {
   useEffect(() => {
     const normalizedPath = path.startsWith("/") ? path : `/${path}`;
-    const canonicalUrl = `${SITE_URL}${normalizedPath === "/" ? "" : normalizedPath}`;
+    const canonicalUrl = `${SITE_URL}${normalizedPath === "/" ? "/" : normalizedPath}`;
     const absoluteImage = ogImage.startsWith("http")
       ? ogImage
       : `${SITE_URL}${ogImage.startsWith("/") ? ogImage : `/${ogImage}`}`;
@@ -59,17 +63,26 @@ export function usePageMeta({
       "robots",
       noIndex ? "noindex, nofollow" : "index, follow"
     );
+
+    if (keywords && keywords.length > 0) {
+      upsertMeta('meta[name="keywords"]', "name", "keywords", keywords.join(", "));
+    }
+
     upsertLink("canonical", canonicalUrl);
 
     // Open Graph
+    upsertMeta('meta[property="og:type"]', "property", "og:type", ogType);
+    upsertMeta('meta[property="og:locale"]', "property", "og:locale", "en_IN");
+    upsertMeta('meta[property="og:site_name"]', "property", "og:site_name", "Shree Krishna Jungle Resort, Khajuraho");
     upsertMeta('meta[property="og:title"]', "property", "og:title", title);
     upsertMeta('meta[property="og:description"]', "property", "og:description", description);
     upsertMeta('meta[property="og:url"]', "property", "og:url", canonicalUrl);
     upsertMeta('meta[property="og:image"]', "property", "og:image", absoluteImage);
 
     // Twitter / X
+    upsertMeta('meta[name="twitter:card"]', "name", "twitter:card", "summary_large_image");
     upsertMeta('meta[name="twitter:title"]', "name", "twitter:title", title);
     upsertMeta('meta[name="twitter:description"]', "name", "twitter:description", description);
     upsertMeta('meta[name="twitter:image"]', "name", "twitter:image", absoluteImage);
-  }, [title, description, path, ogImage, noIndex]);
+  }, [title, description, path, ogImage, ogType, keywords, noIndex]);
 }

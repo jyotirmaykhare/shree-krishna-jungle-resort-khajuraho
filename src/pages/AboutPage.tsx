@@ -52,7 +52,9 @@ export default function AboutPage() {
           <div className="overflow-hidden rounded-xl shadow-xl shadow-[#1F2A24]/12 aspect-[4/3]">
             <img
               src="/media/resort/cottages-terracotta-stairs.jpg"
-              alt="Red-and-cream cottages with terracotta baluster stairs at Shri Krishna Jungle Resort"
+              alt="Red-and-cream cottages with terracotta baluster stairs at Shree Krishna Jungle Resort, Khajuraho"
+              loading="lazy"
+              decoding="async"
               className="h-full w-full object-cover"
             />
           </div>

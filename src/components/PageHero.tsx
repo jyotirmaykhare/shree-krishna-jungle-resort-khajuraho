@@ -21,6 +21,8 @@ export default function PageHero({
         transition={{ duration: 1.4, ease: "easeOut" }}
         src={image}
         alt={title}
+        fetchPriority="high"
+        decoding="async"
         className="absolute inset-0 h-full w-full object-cover opacity-55"
       />
       <div

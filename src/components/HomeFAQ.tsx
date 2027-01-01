@@ -93,6 +93,7 @@ export default function HomeFAQ() {
                   <button
                     type="button"
                     aria-expanded={isOpen}
+                    aria-controls={`faq-panel-${idx}`}
                     onClick={() => setOpenIdx(isOpen ? null : idx)}
                     className="flex w-full items-center justify-between gap-4 text-left"
                   >
@@ -105,11 +106,20 @@ export default function HomeFAQ() {
                       }`}
                     />
                   </button>
-                  {isOpen && (
-                    <p className="mt-3 max-w-3xl text-sm font-light leading-relaxed text-[#53493E]">
-                      {faq.answer}
-                    </p>
-                  )}
+                  {/* Kept in DOM even when collapsed so search & AI crawlers index every answer */}
+                  <div
+                    id={`faq-panel-${idx}`}
+                    aria-hidden={!isOpen}
+                    className={`grid transition-[grid-template-rows,opacity] duration-300 ease-out ${
+                      isOpen ? "grid-rows-[1fr] opacity-100 mt-3" : "grid-rows-[0fr] opacity-0"
+                    }`}
+                  >
+                    <div className="overflow-hidden">
+                      <p className="max-w-3xl text-sm font-light leading-relaxed text-[#53493E]">
+                        {faq.answer}
+                      </p>
+                    </div>
+                  </div>
                 </div>
               );
             })}

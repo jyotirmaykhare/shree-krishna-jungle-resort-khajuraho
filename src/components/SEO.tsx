@@ -1,5 +1,6 @@
 import { useEffect } from "react";
 import { RESORT } from "../data/resort";
+import { SEO_ROUTES } from "../config/seoConfig";
 import { usePageMeta } from "../hooks/usePageMeta";
 import {
   JsonLd,
@@ -8,10 +9,11 @@ import {
 } from "./StructuredData";
 
 interface SEOProps {
-  title: string;
-  description: string;
+  title?: string;
+  description?: string;
   path?: string;
   ogImage?: string;
+  ogType?: "website" | "article";
   noIndex?: boolean;
   breadcrumbs?: { name: string; path: string }[];
 }
@@ -23,20 +25,35 @@ export default function SEO({
   description,
   path = "/",
   ogImage,
-  noIndex = false,
+  ogType,
+  noIndex,
   breadcrumbs,
 }: SEOProps) {
-  const fullTitle =
-    title.includes("Shri Krishna") || title.includes("Shree Krishna")
-      ? title
-      : `${title} | Shree Krishna Jungle Resort, Khajuraho`;
+  const registry = SEO_ROUTES[path];
+  const resolvedTitle =
+    registry?.title ||
+    (title
+      ? title.includes("Shri Krishna") || title.includes("Shree Krishna")
+        ? title
+        : `${title} | Shree Krishna Jungle Resort, Khajuraho`
+      : "Shree Krishna Jungle Resort | Resort in Khajuraho");
+
+  const resolvedDescription =
+    registry?.description ||
+    description ||
+    "Heritage cottage duplex resort near Khajuraho temples and Panna National Park.";
+
+  const resolvedNoIndex = noIndex ?? registry?.noIndex ?? false;
+  const resolvedOgType = ogType ?? registry?.ogType ?? "website";
 
   usePageMeta({
-    title: fullTitle,
-    description,
+    title: resolvedTitle,
+    description: resolvedDescription,
     path,
     ogImage,
-    noIndex,
+    ogType: resolvedOgType,
+    keywords: registry?.keywords,
+    noIndex: resolvedNoIndex,
   });
 
   useEffect(() => {
@@ -58,16 +75,18 @@ export default function SEO({
   }, []);
 
   const defaultBreadcrumbs =
-    path !== "/" && !noIndex
+    path !== "/" && !resolvedNoIndex
       ? breadcrumbs || [
           { name: "Home", path: "/" },
-          { name: title, path },
+          { name: title || resolvedTitle.split("|")[0].trim(), path },
         ]
       : null;
 
   return (
     <>
-      <JsonLd id="skjr-resort-jsonld" schema={buildResortSchema()} />
+      {!resolvedNoIndex && (
+        <JsonLd id="skjr-resort-jsonld" schema={buildResortSchema()} />
+      )}
       {defaultBreadcrumbs && (
         <JsonLd
           id="skjr-breadcrumb-jsonld"

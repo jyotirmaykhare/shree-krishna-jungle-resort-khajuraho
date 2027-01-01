@@ -1,6 +1,7 @@
 import { FormEvent, useState } from "react";
 import { Check, Download, Mail, MessageCircle, Users } from "lucide-react";
 import SEO from "../components/SEO";
+import { JsonLd, buildEventVenueSchema } from "../components/StructuredData";
 import PageHero from "../components/PageHero";
 import { EVENT_PACKAGES, EVENT_TYPES, VENUE_CAPACITIES } from "../data/events";
 import { RESORT, buildWhatsAppUrl } from "../data/resort";
@@ -67,11 +68,8 @@ export default function WeddingsPage() {
 
   return (
     <>
-      <SEO
-        title="Destination Wedding & Event Resort in Khajuraho | Shree Krishna Jungle Resort"
-        description="Plan luxury destination weddings, receptions, birthdays, anniversaries, and corporate retreats at Shree Krishna Jungle Resort, Khajuraho. Download a PDF quotation."
-        path="/weddings-events"
-      />
+      <SEO path="/weddings-events" />
+      <JsonLd id="skjr-eventvenue-jsonld" schema={buildEventVenueSchema()} />
 
       <PageHero
         eyebrow="Weddings & Celebrations"

@@ -1,5 +1,5 @@
 import { Suspense, lazy } from "react";
-import { BrowserRouter, Navigate, Route, Routes } from "react-router-dom";
+import { BrowserRouter, Route, Routes } from "react-router-dom";
 import Layout from "./components/Layout";
 import HomePage from "./pages/HomePage";
 
@@ -14,6 +14,7 @@ const FestivalsPage = lazy(() => import("./pages/FestivalsPage"));
 const ContactPage = lazy(() => import("./pages/ContactPage"));
 const BlogPage = lazy(() => import("./pages/BlogPage"));
 const BlogPostPage = lazy(() => import("./pages/BlogPostPage"));
+const NotFoundPage = lazy(() => import("./pages/NotFoundPage"));
 
 // Admin & Clerk chunks loaded strictly when visiting /admin*
 const AdminDashboard = lazy(() => import("./admin/AdminDashboard"));
@@ -54,7 +55,7 @@ export default function App() {
             <Route path="/weddings-events" element={<WeddingsPage />} />
             <Route path="/festivals" element={<FestivalsPage />} />
             <Route path="/contact" element={<ContactPage />} />
-            <Route path="*" element={<Navigate to="/" replace />} />
+            <Route path="*" element={<NotFoundPage />} />
           </Route>
         </Routes>
       </Suspense>

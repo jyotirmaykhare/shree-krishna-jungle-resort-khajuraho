@@ -9,6 +9,7 @@ import Sanctuary from "../components/Sanctuary";
 import Amenities from "../components/Amenities";
 import Testimonials from "../components/Testimonials";
 import HomeFAQ from "../components/HomeFAQ";
+import LocationAttractions from "../components/LocationAttractions";
 import CTA from "../components/CTA";
 import { RESORT } from "../data/resort";
 import { DINING_INFO, MENU_ITEMS } from "../data/dining";
@@ -450,6 +451,8 @@ export default function HomePage() {
       </section>
 
       <Testimonials />
+
+      <LocationAttractions />
 
       <HomeFAQ />
 

@@ -2,6 +2,7 @@ import { FormEvent, useState } from "react";
 import { Facebook, Instagram, MapPin, MessageCircle, Phone } from "lucide-react";
 import SEO from "../components/SEO";
 import PageHero from "../components/PageHero";
+import LocationAttractions from "../components/LocationAttractions";
 import { RESORT, buildWhatsAppUrl } from "../data/resort";
 import { submitPublicEnquiry } from "../lib/submitEnquiry";
 
@@ -207,6 +208,8 @@ export default function ContactPage() {
           />
         </div>
       </section>
+
+      <LocationAttractions />
     </>
   );
 }
