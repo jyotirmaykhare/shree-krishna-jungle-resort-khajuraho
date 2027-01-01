@@ -43,7 +43,7 @@ export default function Navbar() {
       style={{ paddingTop: "env(safe-area-inset-top)" }}
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-150 ${
         overHero
-          ? "bg-gradient-to-b from-[#1A241E]/55 to-transparent border-b border-transparent text-[#FAF6EF]"
+          ? "bg-gradient-to-b from-[#1C261F]/65 to-transparent border-b border-transparent text-[#FAF6EF]"
           : "bg-[#EAE0CE]/95 backdrop-blur-md border-b border-[#704E2A]/20 shadow-[0_8px_28px_-14px_rgba(45,32,18,0.22)] text-[#1C261F]"
       }`}
     >
@@ -70,7 +70,7 @@ export default function Navbar() {
         </Link>
 
         {/* Desktop Links */}
-        <nav aria-label="Main" className="hidden lg:flex items-center space-x-4 xl:space-x-6 whitespace-nowrap">
+        <nav aria-label="Main" className="hidden lg:flex items-center space-x-5 xl:space-x-7 whitespace-nowrap">
           {navItems.map((item) => (
             <NavLink
               key={item.to}
@@ -96,7 +96,7 @@ export default function Navbar() {
             )}
             target="_blank"
             rel="noopener noreferrer"
-            className={`rounded-full px-5 py-2 text-[10.5px] font-semibold uppercase tracking-[0.18em] transition-all duration-200 ${
+            className={`px-5 py-2 text-[10.5px] font-semibold uppercase tracking-[0.2em] transition-all duration-200 ${
               overHero
                 ? "border border-[#E7C658] bg-[#E7C658]/15 text-[#E7C658] hover:bg-[#E7C658] hover:text-[#1C261F]"
                 : "bg-[#9E3B2B] text-[#FAF6EF] hover:bg-[#822F22]"
@@ -104,16 +104,6 @@ export default function Navbar() {
           >
             Inquire
           </a>
-          <Link
-            to="/admin/login"
-            className={`rounded-full border px-5 py-2 text-[10.5px] font-medium uppercase tracking-[0.18em] transition-all duration-200 ${
-              overHero
-                ? "border-[#FAF6EF]/40 bg-[#FAF6EF]/10 text-[#FAF6EF] hover:border-[#E7C658] hover:text-[#E7C658]"
-                : "border-[#704E2A]/35 bg-[#F3ECE0] text-[#1C261F] hover:border-[#9C6B21] hover:text-[#9C6B21]"
-            }`}
-          >
-            Admin Login
-          </Link>
         </nav>
 
         {/* Mobile Toggle */}
@@ -166,13 +156,13 @@ export default function Navbar() {
               )}
               target="_blank"
               rel="noopener noreferrer"
-              className="mt-3 inline-flex min-h-[46px] w-full max-w-xs items-center justify-center rounded-full bg-[#9E3B2B] px-8 py-3 text-xs font-semibold uppercase tracking-[0.2em] text-[#FAF6EF]"
+              className="mt-3 inline-flex min-h-[46px] w-full max-w-xs items-center justify-center bg-[#9E3B2B] px-8 py-3 text-xs font-semibold uppercase tracking-[0.2em] text-[#FAF6EF]"
             >
               Inquire on WhatsApp
             </a>
             <Link
               to="/admin/login"
-              className="mt-1 inline-flex min-h-[44px] w-full max-w-xs items-center justify-center rounded-full border border-[#704E2A]/40 bg-[#F3ECE0] px-8 py-2.5 text-xs font-medium uppercase tracking-[0.2em] text-[#1C261F]"
+              className="mt-1 inline-flex min-h-[44px] w-full max-w-xs items-center justify-center border border-[#704E2A]/40 bg-[#F3ECE0] px-8 py-2.5 text-xs font-medium uppercase tracking-[0.2em] text-[#1C261F]"
             >
               Admin Login
             </Link>

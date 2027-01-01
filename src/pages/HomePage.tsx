@@ -1,4 +1,4 @@
-import { ArrowRight, ExternalLink, MessageCircle, Star } from "lucide-react";
+import { ArrowRight, ExternalLink, MapPin, MessageCircle, Star } from "lucide-react";
 import { motion } from "motion/react";
 import { Link } from "react-router-dom";
 import SEO from "../components/SEO";
@@ -7,15 +7,14 @@ import InquiryBar from "../components/InquiryBar";
 import Experience from "../components/Experience";
 import Sanctuary from "../components/Sanctuary";
 import Amenities from "../components/Amenities";
-import Testimonials from "../components/Testimonials";
 import HomeFAQ from "../components/HomeFAQ";
-import LocationAttractions from "../components/LocationAttractions";
 import CTA from "../components/CTA";
 import { RESORT } from "../data/resort";
 import { DINING_INFO, MENU_ITEMS } from "../data/dining";
 import { FESTIVALS } from "../data/festivals";
 import { DESTINATIONS } from "../data/explore";
 import { GALLERY_ITEMS } from "../data/gallery";
+import { NEARBY_LANDMARKS } from "../config/seoConfig";
 import { DEMO_ROOMS } from "../lib/demoData";
 
 // Single source of truth computed from room inventory (6 + 10 + 4 + 4 = 24 units)
@@ -47,7 +46,7 @@ export default function HomePage() {
       <Hero />
 
       {/* Highlighted Royal Forest Statement & Inquiry Ledger (Zero Hero Overlap) */}
-      <section className="relative z-20 border-y border-[#C9963B]/45 bg-[#182620] px-6 py-16 md:px-10 md:py-24 text-center">
+      <section className="relative z-20 border-y border-[#C9963B]/45 bg-[#1C261F] px-6 py-16 md:px-10 md:py-24 text-center">
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-0"
@@ -85,10 +84,10 @@ export default function HomePage() {
 
           <div className="mt-9 mb-14 flex flex-col items-center justify-center gap-4 sm:flex-row">
             <a
-              href="https://wa.me/916232781184?text=Hello%20Shri%20Krishna%20Jungle%20Resort%2C%20I%27d%20like%20to%20inquire%20about%20a%20wedding%2C%20reception%2C%20or%20private%20event.%0AOccasion%3A%20%0ADates%3A%20%0AGuest%20Count%3A%20"
+              href="https://wa.me/916232781184?text=Hello%20Shree%20Krishna%20Jungle%20Resort%2C%20I%27d%20like%20to%20inquire%20about%20a%20wedding%2C%20reception%2C%20or%20private%20event.%0AOccasion%3A%20%0ADates%3A%20%0AGuest%20Count%3A%20"
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center justify-center gap-2.5 bg-[#C9963B] px-9 py-3.5 text-[11px] font-semibold uppercase tracking-[0.22em] text-[#141D17] transition-colors duration-200 hover:bg-[#E7C658]"
+              className="inline-flex min-h-[48px] items-center justify-center gap-2.5 bg-[#C9963B] px-9 py-3.5 text-[11px] font-semibold uppercase tracking-[0.22em] text-[#1C261F] transition-colors duration-200 hover:bg-[#E7C658]"
             >
               <MessageCircle className="h-3.5 w-3.5" />
               Plan Your Celebration
@@ -340,25 +339,40 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* Open Editorial Travel Index — Explore Khajuraho */}
-      <section className="section-spacing bg-[#DDD1BC] border-y border-[#704E2A]/20 px-6 md:px-10">
+      {/* Consolidated Travel Index & Connectivity — Explore Khajuraho */}
+      <section
+        id="location-attractions"
+        className="section-spacing bg-[#DDD1BC] border-y border-[#704E2A]/20 px-6 md:px-10"
+      >
         <div className="mx-auto max-w-7xl">
           <div className="mb-12 flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-[#704E2A]/20 pb-7">
             <div>
               <span className="text-[10.5px] font-semibold uppercase tracking-[0.34em] text-[#9E3B2B]">
-                Beyond the Gates
+                Location &amp; Connectivity
               </span>
               <h2 className="mt-3 font-serif text-4xl font-light md:text-5xl text-[#1C261F]">
-                Temples, Canyons &amp; <span className="italic text-[#9E3B2B]">Safaris</span>
+                Temples, Canyons &amp; <span className="italic text-[#9E3B2B]">Drive Times</span>
               </h2>
             </div>
-            <Link
-              to="/explore"
-              className="group inline-flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.22em] text-[#1C261F] hover:text-[#9E3B2B] transition-colors"
-            >
-              Travel Guide &amp; Map
-              <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-1" />
-            </Link>
+            <div className="flex flex-wrap items-center gap-5">
+              <a
+                href={RESORT.mapsSearchUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.22em] text-[#1B4332] border-b border-[#1B4332]/40 pb-0.5 hover:border-[#9E3B2B] hover:text-[#9E3B2B] transition-colors"
+              >
+                <MapPin className="h-3.5 w-3.5 text-[#9E3B2B]" />
+                <span>Google Maps</span>
+                <ExternalLink className="h-3 w-3" />
+              </a>
+              <Link
+                to="/explore"
+                className="group inline-flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.22em] text-[#1C261F] hover:text-[#9E3B2B] transition-colors"
+              >
+                Travel Guide
+                <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-1" />
+              </Link>
+            </div>
           </div>
 
           <div className="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-4">
@@ -382,6 +396,18 @@ export default function HomePage() {
                   {spot.description}
                 </p>
               </article>
+            ))}
+          </div>
+
+          {/* Quick Transit Strip */}
+          <div className="mt-10 grid grid-cols-1 gap-4 border-t border-[#704E2A]/20 pt-8 sm:grid-cols-2 lg:grid-cols-4">
+            {NEARBY_LANDMARKS.map((lm) => (
+              <div key={lm.name} className="flex flex-col border border-[#704E2A]/18 bg-[#F3ECE0] p-4">
+                <p className="text-[10px] font-semibold uppercase tracking-[0.22em] text-[#9E3B2B] tabular-nums">
+                  {lm.distance} · {lm.driveTime}
+                </p>
+                <p className="mt-1 font-serif text-lg text-[#1C261F]">{lm.name}</p>
+              </div>
             ))}
           </div>
         </div>
@@ -456,10 +482,6 @@ export default function HomePage() {
           </div>
         </div>
       </section>
-
-      <Testimonials />
-
-      <LocationAttractions />
 
       <HomeFAQ />
 

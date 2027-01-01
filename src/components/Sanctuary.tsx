@@ -66,7 +66,7 @@ export default function Sanctuary() {
           </Link>
         </div>
 
-        <div className="grid grid-cols-1 gap-10 md:grid-cols-2 lg:grid-cols-4 md:gap-7">
+        <div className="grid grid-cols-1 gap-10 md:grid-cols-2 xl:grid-cols-4 md:gap-7">
           {stays.map((stay, i) => (
             <motion.article
               key={stay.title}
@@ -90,16 +90,16 @@ export default function Sanctuary() {
               </div>
 
               <div className="flex flex-1 flex-col pt-5">
-                <div className="flex items-baseline justify-between gap-4 border-b border-[#704E2A]/18 pb-3">
-                  <h3 className="font-serif text-2xl font-normal text-[#1C261F]">
+                <div className="border-b border-[#704E2A]/18 pb-3.5">
+                  <h3 className="font-serif text-2xl font-normal leading-snug text-[#1C261F]">
                     {stay.title}
                   </h3>
-                  <span className="font-serif text-xl text-[#9E3B2B] tabular-nums shrink-0">
+                  <p className="mt-2 font-serif text-xl text-[#9E3B2B] tabular-nums">
                     {stay.price}
-                    <span className="font-sans text-[10px] font-light text-[#53493E]">
-                      {" "}/ night
+                    <span className="ml-1 font-sans text-[10px] font-light text-[#53493E]">
+                      / night
                     </span>
-                  </span>
+                  </p>
                 </div>
 
                 <p className="mt-2.5 text-[11px] uppercase tracking-[0.2em] text-[#53493E]">

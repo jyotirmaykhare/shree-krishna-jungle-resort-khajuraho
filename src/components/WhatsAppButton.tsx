@@ -16,7 +16,7 @@ export default function WhatsAppButton() {
         bottom: "max(1rem, env(safe-area-inset-bottom))",
         right: "max(1rem, env(safe-area-inset-right))",
       }}
-      className="fixed z-50 inline-flex items-center gap-2 rounded-full bg-[#1E8E4E] px-4 py-3 text-xs font-medium uppercase tracking-[0.16em] text-white shadow-xl shadow-[#1C261F]/30 transition-all duration-300 hover:scale-105 hover:bg-[#197A42]"
+      className="fixed z-50 inline-flex min-h-[44px] items-center gap-2 border border-[#E7C658]/40 bg-[#1B4332] px-4 py-2.5 text-[11px] font-semibold uppercase tracking-[0.18em] text-[#FAF6EF] shadow-xl shadow-[#1C261F]/30 transition-all duration-200 hover:bg-[#143326] hover:border-[#E7C658]"
     >
       <MessageCircle className="h-5 w-5" />
       <span className="hidden sm:inline">WhatsApp</span>

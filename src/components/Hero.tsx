@@ -55,11 +55,20 @@ export default function Hero() {
     }
   };
 
+  const scrollToInquiry = () => {
+    const target = document.getElementById("inquiry-bar");
+    if (target) {
+      target.scrollIntoView({ behavior: "smooth", block: "center" });
+      return;
+    }
+    scrollToNextSection();
+  };
+
   return (
     <section
       ref={sectionRef}
       id="hero"
-      className="relative aspect-[4/3] min-h-[300px] sm:aspect-auto sm:h-[72svh] md:h-[100svh] md:min-h-[600px] w-full overflow-hidden bg-[#1A241E]"
+      className="relative aspect-[4/3] min-h-[380px] sm:aspect-auto sm:h-[78svh] md:h-[100svh] md:min-h-[600px] w-full overflow-hidden bg-[#1C261F]"
     >
       {/* Plays one full seamless loop before gently auto-scrolling, then loops continuously */}
       <video
@@ -74,20 +83,54 @@ export default function Hero() {
         className="h-full w-full object-cover"
       />
 
-      {/* Manual Scroll Cue */}
-      <button
-        type="button"
-        onClick={() => {
-          userInteractedRef.current = true;
-          hasAutoScrolledRef.current = true;
-          scrollToNextSection();
-        }}
-        aria-label="Scroll down to explore resort"
-        className="absolute bottom-5 left-1/2 -translate-x-1/2 z-10 inline-flex items-center gap-2 rounded-full border border-[#FAF6EF]/40 bg-[#141D17]/50 px-5 py-2 text-[10px] font-medium uppercase tracking-[0.28em] text-[#FAF6EF] backdrop-blur-sm transition-colors hover:border-[#E7C658] hover:text-[#E7C658]"
-      >
-        <span>Scroll</span>
-        <ChevronDown className="h-3.5 w-3.5 text-[#E7C658] animate-bounce" />
-      </button>
+      {/* Restrained Bottom Scrim + Above-the-Fold Value Proposition */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 bottom-0 h-[58%] bg-gradient-to-t from-[#1C261F]/90 via-[#1C261F]/42 to-transparent"
+      />
+
+      <div className="absolute inset-x-0 bottom-0 z-10 px-5 pb-7 sm:px-8 sm:pb-12 md:px-10 md:pb-14">
+        <div className="mx-auto flex max-w-7xl flex-col gap-4 md:flex-row md:items-end md:justify-between">
+          <div className="max-w-2xl text-[#FAF6EF]">
+            <p className="text-[10px] font-medium uppercase tracking-[0.34em] text-[#E7C658]">
+              Khajuraho · Near Panna National Park
+            </p>
+            <p className="mt-1.5 font-serif text-2xl font-light leading-tight tracking-tight text-[#FAF6EF] sm:text-4xl md:text-5xl">
+              Shree Krishna Jungle Resort
+            </p>
+            <p className="mt-1.5 hidden text-sm font-light text-[#E8DFD0]/90 sm:block">
+              Heritage cottage duplex stays, pure-veg Bundelkhandi dining &amp; open-air wedding lawns.
+            </p>
+          </div>
+
+          <div className="flex items-center gap-3">
+            <button
+              type="button"
+              onClick={() => {
+                userInteractedRef.current = true;
+                hasAutoScrolledRef.current = true;
+                scrollToInquiry();
+              }}
+              className="inline-flex min-h-[44px] items-center justify-center bg-[#C9963B] px-6 text-[10.5px] font-semibold uppercase tracking-[0.22em] text-[#1C261F] transition-colors hover:bg-[#E7C658]"
+            >
+              Check Dates
+            </button>
+            <button
+              type="button"
+              onClick={() => {
+                userInteractedRef.current = true;
+                hasAutoScrolledRef.current = true;
+                scrollToNextSection();
+              }}
+              aria-label="Scroll down to explore resort"
+              className="inline-flex min-h-[44px] items-center gap-2 border border-[#FAF6EF]/45 bg-[#1C261F]/45 px-4 text-[10px] font-medium uppercase tracking-[0.24em] text-[#FAF6EF] backdrop-blur-sm transition-colors hover:border-[#E7C658] hover:text-[#E7C658]"
+            >
+              <span className="hidden sm:inline">Scroll</span>
+              <ChevronDown className="h-3.5 w-3.5 text-[#E7C658]" />
+            </button>
+          </div>
+        </div>
+      </div>
     </section>
   );
 }

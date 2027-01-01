@@ -1,8 +1,10 @@
-import { ArrowLeft, ArrowRight, Calendar, Clock } from "lucide-react";
+import { ArrowLeft, ArrowRight, Calendar, Clock, MessageCircle, Share2 } from "lucide-react";
 import { Link, Navigate, useParams } from "react-router-dom";
 import SEO from "../components/SEO";
 import { JsonLd, buildBlogPostingSchema } from "../components/StructuredData";
 import { BLOG_POSTS } from "../data/blogPosts";
+import { buildWhatsAppUrl } from "../data/resort";
+import { SITE_URL } from "../config/seoConfig";
 
 export default function BlogPostPage() {
   const { slug } = useParams<{ slug: string }>();
@@ -13,6 +15,13 @@ export default function BlogPostPage() {
   }
 
   const related = BLOG_POSTS.filter((p) => p.slug !== post.slug).slice(0, 2);
+  const articleUrl = `${SITE_URL}/blog/${post.slug}`;
+  const shareWhatsAppUrl = `https://wa.me/?text=${encodeURIComponent(
+    `${post.title} — ${articleUrl}`
+  )}`;
+  const inquiryWhatsAppUrl = buildWhatsAppUrl(
+    `Hello Shree Krishna Jungle Resort, I just read "${post.title}" and would like to inquire about a stay.`
+  );
 
   return (
     <>
@@ -69,9 +78,20 @@ export default function BlogPostPage() {
       {/* Article Body */}
       <article className="section-spacing bg-sand px-6 md:px-10">
         <div className="mx-auto max-w-3xl space-y-10 text-[#1C261F]">
-          <p className="border-l-2 border-[#9E3B2B] pl-5 font-serif text-xl italic leading-relaxed text-[#3E463F]">
-            {post.excerpt}
-          </p>
+          <div className="flex flex-col gap-4 border-l-2 border-[#9E3B2B] pl-5 sm:flex-row sm:items-end sm:justify-between">
+            <p className="font-serif text-xl italic leading-relaxed text-[#3E463F]">
+              {post.excerpt}
+            </p>
+            <a
+              href={shareWhatsAppUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex min-h-[40px] shrink-0 items-center gap-1.5 self-start border border-[#704E2A]/30 bg-[#F3ECE0] px-3.5 text-[10px] font-semibold uppercase tracking-[0.18em] text-[#1C261F] transition-colors hover:border-[#1B4332] hover:text-[#1B4332]"
+            >
+              <Share2 className="h-3.5 w-3.5 text-[#1B4332]" />
+              Share on WhatsApp
+            </a>
+          </div>
 
           {post.sections.map((section) => (
             <section key={section.heading} className="space-y-4">
@@ -100,7 +120,7 @@ export default function BlogPostPage() {
           ))}
 
           {/* Internal Conversion Callout */}
-          <div className="mt-12 border border-[#704E2A]/25 bg-[#182620] p-8 text-[#FAF6EF] md:p-10">
+          <div className="mt-12 border border-[#C9963B]/45 bg-[#1C261F] p-8 text-[#FAF6EF] md:p-10">
             <p className="text-[10px] font-semibold uppercase tracking-[0.3em] text-[#E7C658]">
               Plan Your Visit
             </p>
@@ -114,14 +134,23 @@ export default function BlogPostPage() {
             <div className="mt-6 flex flex-wrap gap-3">
               <Link
                 to="/rooms"
-                className="inline-flex items-center gap-2 rounded-full bg-[#E7C658] px-6 py-3 text-[11px] font-semibold uppercase tracking-[0.2em] text-[#182620] hover:bg-[#FAF6EF] transition-colors"
+                className="inline-flex min-h-[46px] items-center gap-2 bg-[#E7C658] px-6 py-3 text-[11px] font-semibold uppercase tracking-[0.2em] text-[#1C261F] transition-colors hover:bg-[#FAF6EF]"
               >
                 Explore Rooms &amp; Rates
                 <ArrowRight className="h-3.5 w-3.5" />
               </Link>
+              <a
+                href={inquiryWhatsAppUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex min-h-[46px] items-center gap-2 border border-[#FAF6EF]/45 px-6 py-3 text-[11px] font-medium uppercase tracking-[0.2em] text-[#FAF6EF] transition-colors hover:border-[#E7C658] hover:text-[#E7C658]"
+              >
+                <MessageCircle className="h-3.5 w-3.5" />
+                Ask on WhatsApp
+              </a>
               <Link
                 to="/contact"
-                className="inline-flex items-center gap-2 rounded-full border border-[#FAF6EF]/40 px-6 py-3 text-[11px] font-medium uppercase tracking-[0.2em] text-[#FAF6EF] hover:border-[#E7C658] hover:text-[#E7C658] transition-colors"
+                className="inline-flex min-h-[46px] items-center gap-2 border border-[#FAF6EF]/30 px-6 py-3 text-[11px] font-medium uppercase tracking-[0.2em] text-[#FAF6EF]/85 transition-colors hover:border-[#E7C658] hover:text-[#E7C658]"
               >
                 Contact Reservations
               </Link>

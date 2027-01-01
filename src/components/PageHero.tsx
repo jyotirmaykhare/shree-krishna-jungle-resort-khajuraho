@@ -14,7 +14,7 @@ export default function PageHero({
   image = "/media/resort-wide-bluehour.webp",
 }: PageHeroProps) {
   return (
-    <section className="relative flex min-h-[42svh] items-end overflow-hidden bg-bluehour pt-28 pb-14 px-6 md:px-10">
+    <section className="relative flex min-h-[42svh] items-end overflow-hidden border-b border-[#9C6B21]/30 bg-[#1C261F] pt-28 pb-14 px-6 md:px-10">
       <motion.img
         initial={{ scale: 1.06 }}
         animate={{ scale: 1 }}
@@ -27,7 +27,7 @@ export default function PageHero({
       />
       <div
         aria-hidden="true"
-        className="absolute inset-0 bg-gradient-to-t from-bluehour/95 via-bluehour/55 to-bluehour/75"
+        className="absolute inset-0 bg-gradient-to-t from-[#1C261F]/95 via-[#1C261F]/55 to-[#1C261F]/75"
       />
 
       <div className="relative z-10 mx-auto w-full max-w-7xl text-sand">

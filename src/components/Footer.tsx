@@ -8,10 +8,7 @@ interface FooterProps {
 
 export default function Footer({ onOpenPolicy }: FooterProps) {
   return (
-    <footer
-      style={{ paddingBottom: "max(6.25rem, calc(env(safe-area-inset-bottom) + 5.5rem))" }}
-      className="bg-[#1F2A24] text-[#F7F3EC]/80 pt-14 px-6 md:px-10 border-t border-[#F7F3EC]/10"
-    >
+    <footer className="bg-[#1C261F] text-[#F7F3EC]/80 pt-14 pb-24 lg:pb-12 px-6 md:px-10 border-t border-[#F7F3EC]/10">
       <div className="mx-auto grid max-w-7xl grid-cols-1 gap-10 md:grid-cols-[1.3fr_1fr_1.4fr_1fr]">
         <div>
           <h4 className="font-serif text-2xl text-sand">{RESORT.name}</h4>
@@ -29,7 +26,7 @@ export default function Footer({ onOpenPolicy }: FooterProps) {
               target="_blank"
               rel="noopener noreferrer"
               aria-label="Facebook"
-              className="rounded-full border border-sand/20 p-2 text-sand/75 hover:border-amber-gold hover:text-amber-gold transition-colors"
+              className="border border-sand/20 p-2 text-sand/75 hover:border-amber-gold hover:text-amber-gold transition-colors"
             >
               <Facebook className="h-4 w-4" />
             </a>
@@ -38,7 +35,7 @@ export default function Footer({ onOpenPolicy }: FooterProps) {
               target="_blank"
               rel="noopener noreferrer"
               aria-label="WhatsApp"
-              className="rounded-full border border-sand/20 p-2 text-sand/75 hover:border-amber-gold hover:text-amber-gold transition-colors"
+              className="border border-sand/20 p-2 text-sand/75 hover:border-amber-gold hover:text-amber-gold transition-colors"
             >
               <MessageCircle className="h-4 w-4" />
             </a>

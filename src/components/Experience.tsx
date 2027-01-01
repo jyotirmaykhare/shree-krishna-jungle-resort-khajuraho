@@ -41,7 +41,7 @@ export default function Experience() {
             className="pointer-events-none absolute -bottom-3.5 -right-3.5 -z-10 hidden h-full w-full border border-[#9C6B21]/45 md:block"
           />
           <p className="mt-4 text-[10px] uppercase tracking-[0.26em] text-[#53493E]">
-            Fig. 01 — The red-and-cream courtyard balconies illuminated at twilight
+            Fig. 01 — The sunlit red-and-cream courtyard balconies overlooking the celebration lawn
           </p>
         </motion.div>
 

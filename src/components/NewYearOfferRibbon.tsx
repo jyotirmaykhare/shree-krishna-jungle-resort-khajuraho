@@ -63,10 +63,9 @@ export default function NewYearOfferRibbon() {
           exit={{ opacity: 0, y: 14 }}
           transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
           style={{
-            bottom: "max(1rem, env(safe-area-inset-bottom))",
             left: "max(1rem, env(safe-area-inset-left))",
           }}
-          className="fixed z-40"
+          className="fixed bottom-[4.75rem] min-[420px]:bottom-[max(1rem,env(safe-area-inset-bottom))] z-40"
         >
           <div className="group flex items-center border border-[#C5A059]/55 bg-[#FAF7F2]/94 shadow-[0_10px_30px_rgba(27,67,50,0.16)] backdrop-blur-md transition-all duration-300 hover:border-[#1B4332]/70 hover:bg-[#FAF7F2]">
             <button
