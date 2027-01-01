@@ -28,22 +28,19 @@ export function JsonLd({ id, schema }: JsonLdProps) {
 
 /** Global factual Resort / Hotel / LodgingBusiness entity schema (no unverified ratings). */
 export function buildResortSchema() {
-  const sameAs = [RESORT_NAP.socials.facebook, RESORT_NAP.mapsUrl].filter(
-    (u) => Boolean(u) && !u.endsWith("://instagram.com")
-  );
+  const sameAs = [RESORT_NAP.socials.facebook, RESORT_NAP.mapsUrl].filter(Boolean);
 
   return {
     "@context": "https://schema.org",
     "@type": ["Resort", "Hotel", "LodgingBusiness"],
     name: RESORT_NAP.name,
-    alternateName: RESORT_NAP.alternateName,
     description:
       "Heritage cottage duplex resort in Khajuraho offering air-conditioned rooms and suites, pure vegetarian dining, and open-air destination wedding lawns 2.5 km from the UNESCO temples and 25 km from Panna National Park.",
     url: SITE_URL,
     image: [
       DEFAULT_OG_IMAGE,
-      `${SITE_URL}/media/resort/resort-facade-sunny.jpg`,
-      `${SITE_URL}/media/resort/wedding-arch-bluehour.jpg`,
+      `${SITE_URL}/media/resort/resort-facade-sunny.webp`,
+      `${SITE_URL}/media/resort/wedding-arch-bluehour.webp`,
       `${SITE_URL}/media/resort/room-cottage-canopy.jpg`,
     ],
     telephone: RESORT_NAP.phone,
@@ -89,7 +86,7 @@ export function buildEventVenueSchema() {
     url: `${SITE_URL}/weddings-events`,
     maximumAttendeeCapacity: 450,
     telephone: RESORT_NAP.phone,
-    image: `${SITE_URL}/media/resort/wedding-arch-bluehour.jpg`,
+    image: `${SITE_URL}/media/resort/wedding-arch-bluehour.webp`,
     address: {
       "@type": "PostalAddress",
       streetAddress: RESORT_NAP.streetAddress,

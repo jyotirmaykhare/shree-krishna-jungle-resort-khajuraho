@@ -8,9 +8,9 @@ const stays = [
     title: "Cottage Duplex Non-Standard Room",
     price: "₹2,000",
     subtitle: "Sleeps 2 · Heritage Courtyard Access",
-    image: "/media/resort/balcony-seating-view.jpg",
+    image: "/media/resort/balcony-seating-view.webp",
     message:
-      "Hello Shri Krishna Jungle Resort, I'd like to inquire about the Cottage Duplex Non-Standard Room (₹2,000 per night).",
+      "Hello Shree Krishna Jungle Resort, I'd like to inquire about the Cottage Duplex Non-Standard Room (₹2,000 per night).",
   },
   {
     num: "II",
@@ -19,7 +19,7 @@ const stays = [
     subtitle: "Sleeps 2 · Standard King Duplex",
     image: "/media/resort/room-deluxe-gold.jpg",
     message:
-      "Hello Shri Krishna Jungle Resort, I'd like to inquire about the Cottage Duplex Room (₹2,500 per night).",
+      "Hello Shree Krishna Jungle Resort, I'd like to inquire about the Cottage Duplex Room (₹2,500 per night).",
   },
   {
     num: "III",
@@ -28,7 +28,7 @@ const stays = [
     subtitle: "Sleeps 3 · Spacious Lounge Suite",
     image: "/media/resort/suite-seating-lounge.jpg",
     message:
-      "Hello Shri Krishna Jungle Resort, I'd like to inquire about the Cottage Duplex Non-Standard Suite Room (₹5,500 per night).",
+      "Hello Shree Krishna Jungle Resort, I'd like to inquire about the Cottage Duplex Non-Standard Suite Room (₹5,500 per night).",
   },
   {
     num: "IV",
@@ -37,7 +37,7 @@ const stays = [
     subtitle: "Sleeps 4 · Signature Canopy Suite",
     image: "/media/resort/room-cottage-canopy.jpg",
     message:
-      "Hello Shri Krishna Jungle Resort, I'd like to inquire about the Cottage Duplex Suite Room (₹6,000 per night).",
+      "Hello Shree Krishna Jungle Resort, I'd like to inquire about the Cottage Duplex Suite Room (₹6,000 per night).",
   },
 ];
 

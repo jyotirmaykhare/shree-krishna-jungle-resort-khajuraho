@@ -21,7 +21,7 @@ export default function BlogPage() {
         eyebrow="Resort Journal"
         title="Khajuraho Guides & Stories"
         subtitle="Thoughtful itineraries for Khajuraho's UNESCO temples, Panna National Park safaris, seasonal travel tips, and destination wedding planning."
-        image="/media/resort/walkway-lit-trees.jpg"
+        image="/media/resort/walkway-lit-trees.webp"
       />
 
       <section className="section-spacing bg-sand px-6 md:px-10">

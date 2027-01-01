@@ -3,7 +3,7 @@ import { buildWhatsAppUrl } from "../data/resort";
 
 export default function WhatsAppButton() {
   const url = buildWhatsAppUrl(
-    "Hello Shri Krishna Jungle Resort, I'd like to inquire about rooms, dining, or an event."
+    "Hello Shree Krishna Jungle Resort, I'd like to inquire about rooms, dining, or an event."
   );
 
   return (
@@ -11,7 +11,7 @@ export default function WhatsAppButton() {
       href={url}
       target="_blank"
       rel="noopener noreferrer"
-      aria-label="Chat on WhatsApp with Shri Krishna Jungle Resort"
+      aria-label="Chat on WhatsApp with Shree Krishna Jungle Resort"
       style={{
         bottom: "max(1rem, env(safe-area-inset-bottom))",
         right: "max(1rem, env(safe-area-inset-right))",

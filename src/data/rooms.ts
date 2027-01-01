@@ -58,7 +58,7 @@ export const ROOMS: RoomCategory[] = [
     maxGuests: 2,
     bedType: "Double Bed + Balcony",
     size: "300 sq ft",
-    image: "/media/resort/balcony-seating-view.jpg",
+    image: "/media/resort/balcony-seating-view.webp",
     description:
       "Comfortable heritage cottage duplex room with terracotta balcony seating and peaceful garden courtyard views near the temples of Khajuraho.",
     amenities: [

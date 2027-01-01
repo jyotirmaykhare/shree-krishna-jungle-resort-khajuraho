@@ -1,5 +1,5 @@
 import { FormEvent, useState } from "react";
-import { Facebook, Instagram, MapPin, MessageCircle, Phone } from "lucide-react";
+import { Facebook, MapPin, MessageCircle, Phone } from "lucide-react";
 import SEO from "../components/SEO";
 import PageHero from "../components/PageHero";
 import LocationAttractions from "../components/LocationAttractions";
@@ -15,7 +15,7 @@ export default function ContactPage() {
   const handleSubmit = (e: FormEvent) => {
     e.preventDefault();
     const text = [
-      "Hello Shri Krishna Jungle Resort,",
+      "Hello Shree Krishna Jungle Resort,",
       `Subject: ${subject}`,
       name ? `Name: ${name}` : "",
       phone ? `Phone: ${phone}` : "",
@@ -46,7 +46,7 @@ export default function ContactPage() {
     <>
       <SEO
         title="Contact Us"
-        description="Contact Shri Krishna Jungle Resort, Khajuraho directly via phone or WhatsApp (+91 62327 81184) for room stays, dining, weddings, and events."
+        description="Contact Shree Krishna Jungle Resort, Khajuraho directly via phone or WhatsApp (+91 62327 81184) for room stays, dining, weddings, and events."
         path="/contact"
       />
 
@@ -54,7 +54,7 @@ export default function ContactPage() {
         eyebrow="Get in Touch"
         title="Contact & Reservations"
         subtitle="Speak directly with our front desk team in Khajuraho for rooms, weddings, dining, and group inquiries."
-        image="/media/resort/reception-night-glow.jpg"
+        image="/media/resort/reception-night-glow.webp"
       />
 
       <section className="section-spacing bg-sand px-6 md:px-10">
@@ -124,14 +124,7 @@ export default function ContactPage() {
             </div>
 
             <div className="flex items-center gap-3 pt-2">
-              <a
-                href={RESORT.socials.instagram}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 rounded-full border border-[#704E2A]/28 px-5 py-2.5 text-xs uppercase tracking-[0.18em] text-ocean hover:border-amber-gold transition-colors"
-              >
-                <Instagram className="h-4 w-4 text-terracotta" /> Instagram
-              </a>
+              {/* TODO: Re-enable Instagram link once official @shreekrishnajungleresort URL is provided */}
               <a
                 href={RESORT.socials.facebook}
                 target="_blank"
@@ -200,7 +193,7 @@ export default function ContactPage() {
         {/* Google Map Embed */}
         <div className="mx-auto mt-16 max-w-7xl overflow-hidden rounded-xl border border-[#704E2A]/25 shadow-lg aspect-[16/9] max-h-[440px] w-full bg-cream">
           <iframe
-            title="Shri Krishna Jungle Resort Khajuraho Map"
+            title="Shree Krishna Jungle Resort Khajuraho Map"
             src={RESORT.mapsEmbedUrl}
             className="h-full w-full border-0"
             loading="lazy"

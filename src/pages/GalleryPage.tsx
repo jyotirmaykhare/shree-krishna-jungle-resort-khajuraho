@@ -34,7 +34,7 @@ export default function GalleryPage() {
     <>
       <SEO
         title="Gallery"
-        description="Browse photos of Shri Krishna Jungle Resort in Khajuraho — blue-hour walkways, celebration lawns, weddings, rooms, and evening dining."
+        description="Browse photos of Shree Krishna Jungle Resort in Khajuraho — blue-hour walkways, celebration lawns, weddings, rooms, and evening dining."
         path="/gallery"
       />
 
@@ -42,7 +42,7 @@ export default function GalleryPage() {
         eyebrow="Photo Gallery"
         title="Scenes From the Courtyard"
         subtitle="Filter by moment and tap any photograph to view it full-screen."
-        image="/media/resort/pathway-lights-dusk.jpg"
+        image="/media/resort/pathway-lights-dusk.webp"
       />
 
       <section className="section-spacing bg-sand px-6 md:px-10">

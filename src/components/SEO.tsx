@@ -33,7 +33,7 @@ export default function SEO({
   const resolvedTitle =
     registry?.title ||
     (title
-      ? title.includes("Shri Krishna") || title.includes("Shree Krishna")
+      ? title.includes("Shree Krishna")
         ? title
         : `${title} | Shree Krishna Jungle Resort, Khajuraho`
       : "Shree Krishna Jungle Resort | Resort in Khajuraho");

@@ -8,9 +8,6 @@ export type PackageCategory =
   | "corporate"
   | "festival";
 
-export type PricingTargetType = "room" | "package";
-export type AdjustmentType = "multiplier" | "flat_add" | "override_price";
-
 export type BookingSource =
   | "website"
   | "whatsapp"
@@ -29,16 +26,6 @@ export type BookingStatus =
 
 export type EnquiryType = "room" | "wedding" | "event" | "festival" | "general";
 export type EnquiryStatus = "new" | "quoted" | "follow_up" | "converted" | "closed";
-export type StaffRole = "admin" | "developer";
-
-export interface DbStaffMember {
-  id: string;
-  email: string;
-  phone: string;
-  role: StaffRole;
-  is_active: boolean;
-  created_at?: string;
-}
 
 export interface DbRoom {
   id: string;
@@ -64,20 +51,6 @@ export interface DbPackage {
   inclusions: string[];
   is_active: boolean;
   updated_at?: string;
-}
-
-export interface DbPricingRule {
-  id: string;
-  target_type: PricingTargetType;
-  target_id: string | null;
-  rule_name: string;
-  start_date: string;
-  end_date: string;
-  days_of_week: number[]; // 0=Sun..6=Sat
-  adjustment_type: AdjustmentType;
-  adjustment_value: number;
-  priority: number;
-  is_active: boolean;
 }
 
 export interface DbBooking {

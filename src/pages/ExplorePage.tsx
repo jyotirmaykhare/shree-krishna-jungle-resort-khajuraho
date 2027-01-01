@@ -9,7 +9,7 @@ export default function ExplorePage() {
     <>
       <SEO
         title="Khajuraho Tourism & Nearby Attractions"
-        description="Explore UNESCO temples, Raneh Falls, Panna National Park, and Pandav Falls — all within easy reach of Shri Krishna Jungle Resort."
+        description="Explore UNESCO temples, Raneh Falls, Panna National Park, and Pandav Falls — all within easy reach of Shree Krishna Jungle Resort."
         path="/explore"
       />
 
@@ -17,7 +17,7 @@ export default function ExplorePage() {
         eyebrow="Khajuraho Tourism"
         title="Temples, Waterfalls & Wildlife"
         subtitle="Stay minutes from the Western Group of Temples and set out effortlessly to Panna National Park and the canyons of Raneh Falls."
-        image="/media/explore/western-temples.jpg"
+        image="/media/explore/western-temples.webp"
       />
 
       <section className="section-spacing bg-sand px-6 md:px-10">
@@ -77,7 +77,7 @@ export default function ExplorePage() {
           </div>
           <div className="overflow-hidden rounded-xl border border-[#704E2A]/25 shadow-lg aspect-[16/9] max-h-[480px] w-full bg-sand">
             <iframe
-              title="Shri Krishna Jungle Resort Location Map"
+              title="Shree Krishna Jungle Resort Location Map"
               src={RESORT.mapsEmbedUrl}
               className="h-full w-full border-0"
               loading="lazy"

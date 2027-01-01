@@ -152,8 +152,8 @@ export default function NewYearRewardPopup() {
             {/* Left / Top Editorial Photograph */}
             <div className="relative h-32 w-full overflow-hidden bg-[#16231C] sm:h-48 md:h-auto md:min-h-[470px]">
               <img
-                src="/media/resort/wedding-arch-bluehour.jpg"
-                alt="Shri Krishna Jungle Resort twilight courtyard"
+                src="/media/resort/wedding-arch-bluehour.webp"
+                alt="Shree Krishna Jungle Resort twilight courtyard"
                 className="h-full w-full object-cover object-center scale-[1.02]"
               />
               <div
@@ -170,7 +170,7 @@ export default function NewYearRewardPopup() {
                   Edition 2027
                 </p>
                 <p className="mt-1.5 font-serif text-xl font-light tracking-wide text-[#FAF7F2]">
-                  Shri Krishna Jungle Resort
+                  Shree Krishna Jungle Resort
                 </p>
                 <p className="mt-1 text-[9.5px] uppercase tracking-[0.2em] text-[#FAF7F2]/75 whitespace-nowrap">
                   Khajuraho · Madhya Pradesh
@@ -232,7 +232,7 @@ export default function NewYearRewardPopup() {
                     </div>
 
                     <p className="mx-auto max-w-xs text-[13.5px] font-light leading-relaxed text-[#53493E]">
-                      Celebrate the New Year at Shri Krishna Jungle Resort, Khajuraho. Unlock a
+                      Celebrate the New Year at Shree Krishna Jungle Resort, Khajuraho. Unlock a
                       private privilege code for direct website reservations.
                     </p>
 

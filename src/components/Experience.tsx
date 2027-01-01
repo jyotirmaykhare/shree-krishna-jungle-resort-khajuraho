@@ -28,8 +28,8 @@ export default function Experience() {
         >
           <div className="group relative aspect-[4/3] w-full overflow-hidden bg-[#1C261F] shadow-[0_30px_65px_-28px_rgba(45,32,18,0.42)] gpu-layer">
             <img
-              src="/media/resort/resort-facade-sunny.jpg"
-              alt="Signature red-and-cream heritage balconies overlooking the lush green celebration lawn at Shri Krishna Jungle Resort"
+              src="/media/resort/resort-facade-sunny.webp"
+              alt="Signature red-and-cream heritage balconies overlooking the lush green celebration lawn at Shree Krishna Jungle Resort"
               loading="lazy"
               className="h-full w-full object-cover scale-[1.03] transition-transform duration-1000 ease-out group-hover:scale-100 gpu-layer"
             />

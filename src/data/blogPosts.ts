@@ -24,7 +24,7 @@ export const BLOG_POSTS: BlogPost[] = [
       "Discover why travelers choose Shree Krishna Jungle Resort near Khajuraho's UNESCO temples — calm garden cottages, pure vegetarian dining, and easy access to Panna.",
     publishedDate: "2026-12-20",
     readTime: "5 min read",
-    coverImage: "/media/resort/resort-facade-sunny.jpg",
+    coverImage: "/media/resort/resort-facade-sunny.webp",
     keywords: [
       "Shree Krishna Jungle Resort",
       "resort near Khajuraho",
@@ -74,7 +74,7 @@ export const BLOG_POSTS: BlogPost[] = [
       "Plan a relaxed 2-day Khajuraho and Panna National Park itinerary covering UNESCO temples, Sound & Light Show, Raneh Falls, and a tiger safari with easy resort stays.",
     publishedDate: "2026-12-18",
     readTime: "6 min read",
-    coverImage: "/media/explore/western-temples.jpg",
+    coverImage: "/media/explore/western-temples.webp",
     keywords: [
       "Khajuraho Panna itinerary",
       "luxury stay near Panna National Park",
@@ -122,7 +122,7 @@ export const BLOG_POSTS: BlogPost[] = [
       "A step-by-step guide to planning a serene, memorable destination wedding at Shree Krishna Jungle Resort in Khajuraho — lawns, room buyouts, pure-veg catering, and decor.",
     publishedDate: "2026-12-14",
     readTime: "6 min read",
-    coverImage: "/media/resort/wedding-arch-bluehour.jpg",
+    coverImage: "/media/resort/wedding-arch-bluehour.webp",
     keywords: [
       "destination wedding resort in Khajuraho",
       "wedding lawn Khajuraho",
@@ -171,7 +171,7 @@ export const BLOG_POSTS: BlogPost[] = [
       "Compare winter, monsoon, and summer seasons in Khajuraho — including the best months for temple photography, Panna safaris, and peaceful resort stays.",
     publishedDate: "2026-12-10",
     readTime: "4 min read",
-    coverImage: "/media/explore/panna-park.jpg",
+    coverImage: "/media/explore/panna-park.webp",
     keywords: [
       "best time to visit Khajuraho",
       "Khajuraho weather safari guide",

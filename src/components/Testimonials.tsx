@@ -23,7 +23,7 @@ export default function Testimonials() {
             Destination Wedding Host
           </span>
           <span className="mt-2 text-[10px] uppercase tracking-[0.32em] text-[#53493E]">
-            Shri Krishna Jungle Resort · Khajuraho
+            Shree Krishna Jungle Resort · Khajuraho
           </span>
         </div>
       </motion.div>

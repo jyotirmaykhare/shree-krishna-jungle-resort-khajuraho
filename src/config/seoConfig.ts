@@ -16,7 +16,6 @@ export const DEFAULT_OG_IMAGE = `${SITE_URL}/og-image.jpg?v=2`;
 
 export const RESORT_NAP = {
   name: "Shree Krishna Jungle Resort",
-  alternateName: "Shri Krishna Jungle Resort",
   streetAddress: "Gandhi Chowk, By Pass Road, Sevagram",
   locality: "Khajuraho",
   region: "Madhya Pradesh",
@@ -39,8 +38,7 @@ export const RESORT_NAP = {
   socials: {
     facebook:
       "https://www.facebook.com/people/Shreekrishnajungleresort-Hoteljungleresortkhajuraho/61555825492307/",
-    // TODO: Replace with exact official Instagram profile URL once available
-    instagram: "https://instagram.com",
+    // TODO: Add official @shreekrishnajungleresort Instagram URL once available
   },
 } as const;
 

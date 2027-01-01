@@ -113,7 +113,7 @@ const llmsTxt = `# Shree Krishna Jungle Resort — Khajuraho
 > Heritage cottage duplex resort, pure vegetarian dining, and open-air destination wedding venue located near the UNESCO temples of Khajuraho and Panna National Park, Madhya Pradesh, India.
 
 ## Property Overview
-- **Official Name:** Shree Krishna Jungle Resort (also referenced as Shri Krishna Jungle Resort)
+- **Official Name:** Shree Krishna Jungle Resort
 - **Website:** ${SITE_URL}
 - **Address:** Gandhi Chowk, By Pass Road, Sevagram, Khajuraho, Madhya Pradesh 471606, India
 - **Geo Coordinates:** 24.8418403° N, 79.9286044° E

@@ -70,7 +70,7 @@ export default function EnquiriesPipeline({
       <div className="grid grid-cols-1 gap-4">
         {filtered.map((enq) => {
           const replyMessage = [
-            `Namaste ${enq.name}, thank you for contacting Shri Krishna Jungle Resort, Khajuraho regarding your ${enq.enquiry_type} enquiry.`,
+            `Namaste ${enq.name}, thank you for contacting Shree Krishna Jungle Resort, Khajuraho regarding your ${enq.enquiry_type} enquiry.`,
             enq.preferred_date ? `Preferred date: ${enq.preferred_date}` : "",
             `Guests: ${enq.guest_estimate}`,
             enq.assigned_quote_inr

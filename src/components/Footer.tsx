@@ -1,4 +1,4 @@
-import { MapPin, MessageCircle, Phone, Instagram, Facebook } from "lucide-react";
+import { MapPin, MessageCircle, Phone, Facebook } from "lucide-react";
 import { Link } from "react-router-dom";
 import { RESORT } from "../data/resort";
 
@@ -23,15 +23,7 @@ export default function Footer({ onOpenPolicy }: FooterProps) {
             receptions, and private celebrations near the temples of Khajuraho.
           </p>
           <div className="mt-5 flex items-center gap-3">
-            <a
-              href={RESORT.socials.instagram}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="Instagram"
-              className="rounded-full border border-sand/20 p-2 text-sand/75 hover:border-amber-gold hover:text-amber-gold transition-colors"
-            >
-              <Instagram className="h-4 w-4" />
-            </a>
+            {/* TODO: Re-enable Instagram link once official @shreekrishnajungleresort URL is provided */}
             <a
               href={RESORT.socials.facebook}
               target="_blank"

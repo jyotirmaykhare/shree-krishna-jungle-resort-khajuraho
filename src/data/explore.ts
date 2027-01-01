@@ -19,7 +19,7 @@ export const DESTINATIONS: Destination[] = [
     category: "UNESCO Heritage",
     description:
       "Khajuraho's iconic 10th-century sandstone temples including Kandariya Mahadeva, celebrated worldwide for intricate carvings.",
-    image: "/media/explore/western-temples.jpg",
+    image: "/media/explore/western-temples.webp",
   },
   {
     id: "light-sound",
@@ -30,7 +30,7 @@ export const DESTINATIONS: Destination[] = [
     category: "Culture",
     description:
       "An enchanting open-air narrative bringing the Chandela dynasty to life across the illuminated temple gardens.",
-    image: "/media/explore/light-sound.jpg",
+    image: "/media/explore/light-sound.webp",
   },
   {
     id: "eastern-southern",
@@ -41,7 +41,7 @@ export const DESTINATIONS: Destination[] = [
     category: "Heritage",
     description:
       "Serene Jain and Hindu temples known for calm courtyards, delicate sculptures, and fewer crowds.",
-    image: "/media/explore/eastern-southern.jpg",
+    image: "/media/explore/eastern-southern.webp",
   },
   {
     id: "raneh-falls",
@@ -52,7 +52,7 @@ export const DESTINATIONS: Destination[] = [
     category: "Nature",
     description:
       "Dramatic volcanic rock canyon carved by the Ken River, glowing with pink, red, and grey crystalline granite cliffs.",
-    image: "/media/explore/raneh-falls.jpg",
+    image: "/media/explore/raneh-falls.webp",
   },
   {
     id: "panna-park",
@@ -63,7 +63,7 @@ export const DESTINATIONS: Destination[] = [
     category: "Wildlife Safari",
     description:
       "Thrilling tiger reserve and riverine forest offering safaris, birdlife, and scenic viewpoints over the Ken valley.",
-    image: "/media/explore/panna-park.jpg",
+    image: "/media/explore/panna-park.webp",
   },
   {
     id: "pandav-falls",
@@ -74,6 +74,6 @@ export const DESTINATIONS: Destination[] = [
     category: "Scenic Escape",
     description:
       "A lush emerald amphitheater waterfall linked to the Mahabharata legend, surrounded by ancient rock shrines.",
-    image: "/media/explore/pandav-falls.jpg",
+    image: "/media/explore/pandav-falls.webp",
   },
 ];

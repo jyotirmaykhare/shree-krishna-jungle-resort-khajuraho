@@ -24,7 +24,7 @@ export default function DiningPage() {
     <>
       <SEO
         title="Restaurant & Menu"
-        description="Explore The Courtyard Kitchen at Shri Krishna Jungle Resort, Khajuraho — pure vegetarian Indian dining, Bundelkhandi Specials, and refreshing beverages."
+        description="Explore The Courtyard Kitchen at Shree Krishna Jungle Resort, Khajuraho — pure vegetarian Indian dining, Bundelkhandi Specials, and refreshing beverages."
         path="/dining"
       />
 

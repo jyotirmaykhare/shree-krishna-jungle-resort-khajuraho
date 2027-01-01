@@ -22,7 +22,7 @@ export default function WeddingsPage() {
 
   const buildMessage = () =>
     [
-      "Hello Shri Krishna Jungle Resort, I'd like to request a wedding / event quotation.",
+      "Hello Shree Krishna Jungle Resort, I'd like to request a wedding / event quotation.",
       name ? `Name: ${name}` : "",
       phone ? `Phone: ${phone}` : "",
       email ? `Email: ${email}` : "",
@@ -75,7 +75,7 @@ export default function WeddingsPage() {
         eyebrow="Weddings & Celebrations"
         title="Marry Under the Trees of Khajuraho"
         subtitle="Expansive celebration lawns, red-and-cream heritage balconies, and guestrooms all together — tailored for weddings, receptions, milestones, and retreats."
-        image="/media/resort/wedding-arch-bluehour.jpg"
+        image="/media/resort/wedding-arch-bluehour.webp"
       />
 
       {/* Event Types */}

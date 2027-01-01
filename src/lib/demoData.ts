@@ -2,21 +2,8 @@ import {
   DbBooking,
   DbEnquiry,
   DbPackage,
-  DbPricingRule,
   DbRoom,
-  DbStaffMember,
 } from "./adminTypes";
-
-export const DEMO_STAFF: DbStaffMember[] = [
-  {
-    id: "staff-dev-1",
-    email: "jyotirmaykhare@gmail.com",
-    phone: "+919685032985",
-    role: "developer",
-    is_active: true,
-    created_at: "2026-12-21T00:00:00Z",
-  },
-];
 
 export const DEMO_ROOMS: DbRoom[] = [
   {
@@ -127,61 +114,6 @@ export const DEMO_PACKAGES: DbPackage[] = [
       "Lawn seating & lighting",
       "Soft background music",
     ],
-    is_active: true,
-  },
-];
-
-export const DEMO_PRICING_RULES: DbPricingRule[] = [
-  {
-    id: "rule-weekend",
-    target_type: "room",
-    target_id: null,
-    rule_name: "Weekend Escape Surge (Fri–Sun)",
-    start_date: "2026-10-01",
-    end_date: "2027-03-31",
-    days_of_week: [5, 6, 0],
-    adjustment_type: "multiplier",
-    adjustment_value: 1.15,
-    priority: 20,
-    is_active: true,
-  },
-  {
-    id: "rule-winter-peak",
-    target_type: "room",
-    target_id: null,
-    rule_name: "Peak Winter & Dance Festival",
-    start_date: "2026-12-20",
-    end_date: "2027-01-05",
-    days_of_week: [0, 1, 2, 3, 4, 5, 6],
-    adjustment_type: "multiplier",
-    adjustment_value: 1.35,
-    priority: 50,
-    is_active: true,
-  },
-  {
-    id: "rule-monsoon",
-    target_type: "room",
-    target_id: null,
-    rule_name: "Monsoon Weekday Saver",
-    start_date: "2027-07-01",
-    end_date: "2027-09-15",
-    days_of_week: [1, 2, 3, 4],
-    adjustment_type: "flat_add",
-    adjustment_value: -400,
-    priority: 15,
-    is_active: true,
-  },
-  {
-    id: "rule-muhurat",
-    target_type: "package",
-    target_id: null,
-    rule_name: "Prime Wedding Muhurat Season",
-    start_date: "2026-11-15",
-    end_date: "2027-02-28",
-    days_of_week: [0, 1, 2, 3, 4, 5, 6],
-    adjustment_type: "multiplier",
-    adjustment_value: 1.2,
-    priority: 40,
     is_active: true,
   },
 ];

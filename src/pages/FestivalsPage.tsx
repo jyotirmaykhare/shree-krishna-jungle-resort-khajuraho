@@ -14,7 +14,7 @@ export default function FestivalsPage() {
   const sendWhatsApp = () => {
     if (!selected) return;
     const msg = [
-      `Hello Shri Krishna Jungle Resort, I'd like to reserve via inquiry for: ${selected.title}.`,
+      `Hello Shree Krishna Jungle Resort, I'd like to reserve via inquiry for: ${selected.title}.`,
       guestName ? `Name: ${guestName}` : "",
       `Guests: ${guestCount}`,
       `Package: ${selected.priceLabel}`,
@@ -35,7 +35,7 @@ export default function FestivalsPage() {
     <>
       <SEO
         title="Seasonal Stays & Dinners"
-        description="Simple seasonal gatherings for New Year's Eve, Diwali, Holi, and private garden dinners at Shri Krishna Jungle Resort, Khajuraho."
+        description="Simple seasonal gatherings for New Year's Eve, Diwali, Holi, and private garden dinners at Shree Krishna Jungle Resort, Khajuraho."
         path="/festivals"
       />
 
@@ -43,7 +43,7 @@ export default function FestivalsPage() {
         eyebrow="Seasonal Gatherings"
         title="Festivals & Garden Dinners"
         subtitle="Simple, warm celebrations with family dining on the lawn for Diwali, Holi, New Year's Eve, and quiet outdoor dinners."
-        image="/media/resort/pathway-lights-dusk.jpg"
+        image="/media/resort/pathway-lights-dusk.webp"
       />
 
       <section className="section-spacing bg-sand px-6 md:px-10">

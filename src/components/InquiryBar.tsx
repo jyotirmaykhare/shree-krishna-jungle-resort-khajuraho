@@ -27,7 +27,7 @@ export default function InquiryBar() {
     }
     setError("");
     const message = [
-      "Hello Shri Krishna Jungle Resort, I'd like to make an inquiry.",
+      "Hello Shree Krishna Jungle Resort, I'd like to make an inquiry.",
       `Category: ${category}`,
       `Arrival / Event Date: ${checkIn}`,
       checkOut ? `Departure Date: ${checkOut}` : "",

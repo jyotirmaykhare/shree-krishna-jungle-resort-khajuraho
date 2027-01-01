@@ -35,15 +35,15 @@ export default function AboutPage() {
     <>
       <SEO
         title="About Us"
-        description="Discover the story, heritage red-and-cream jungle architecture, hospitality standards, and policies of Shri Krishna Jungle Resort in Khajuraho."
+        description="Discover the story, heritage red-and-cream jungle architecture, hospitality standards, and policies of Shree Krishna Jungle Resort in Khajuraho."
         path="/about"
       />
 
       <PageHero
         eyebrow="Our Story"
         title="Rooted in Khajuraho's Quiet Grace"
-        subtitle="Built around a sunlit lawn and framed by red-and-cream heritage balconies, Shri Krishna Jungle Resort blends Bundelkhandi warmth with timeless celebration spaces."
-        image="/media/resort/resort-facade-sunny.jpg"
+        subtitle="Built around a sunlit lawn and framed by red-and-cream heritage balconies, Shree Krishna Jungle Resort blends Bundelkhandi warmth with timeless celebration spaces."
+        image="/media/resort/resort-facade-sunny.webp"
       />
 
       {/* Story Split */}
@@ -51,7 +51,7 @@ export default function AboutPage() {
         <div className="mx-auto grid max-w-7xl grid-cols-1 gap-12 lg:grid-cols-2 lg:items-center">
           <div className="overflow-hidden rounded-xl shadow-xl shadow-[#1F2A24]/12 aspect-[4/3]">
             <img
-              src="/media/resort/cottages-terracotta-stairs.jpg"
+              src="/media/resort/cottages-terracotta-stairs.webp"
               alt="Red-and-cream cottages with terracotta baluster stairs at Shree Krishna Jungle Resort, Khajuraho"
               loading="lazy"
               decoding="async"

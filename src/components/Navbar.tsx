@@ -92,7 +92,7 @@ export default function Navbar() {
           ))}
           <a
             href={buildWhatsAppUrl(
-              "Hello Shri Krishna Jungle Resort, I'd like to inquire about availability."
+              "Hello Shree Krishna Jungle Resort, I'd like to inquire about availability."
             )}
             target="_blank"
             rel="noopener noreferrer"
@@ -162,7 +162,7 @@ export default function Navbar() {
             ))}
             <a
               href={buildWhatsAppUrl(
-                "Hello Shri Krishna Jungle Resort, I'd like to inquire about availability."
+                "Hello Shree Krishna Jungle Resort, I'd like to inquire about availability."
               )}
               target="_blank"
               rel="noopener noreferrer"

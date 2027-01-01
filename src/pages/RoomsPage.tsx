@@ -40,7 +40,7 @@ export default function RoomsPage() {
   const estimatedTotal = roomSubtotal + mealSubtotal + extraBedSubtotal;
 
   const inquiryText = [
-    `Hello Shri Krishna Jungle Resort, I'd like to request a reservation inquiry (no online payment).`,
+    `Hello Shree Krishna Jungle Resort, I'd like to request a reservation inquiry (no online payment).`,
     guestName ? `Name: ${guestName}` : "",
     guestPhone ? `Phone: ${guestPhone}` : "",
     `Room: ${selectedRoom.name} (${roomsCount} room${roomsCount > 1 ? "s" : ""})`,

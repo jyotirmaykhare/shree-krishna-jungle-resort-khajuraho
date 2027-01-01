@@ -2,7 +2,7 @@ import { ChevronDown } from "lucide-react";
 import { useEffect, useRef } from "react";
 
 const VIDEO_SRC = "/media/resort-highlight.mp4";
-const POSTER_SRC = "/media/resort-wide-bluehour.jpg";
+const POSTER_SRC = "/media/resort-wide-bluehour.webp";
 
 export default function Hero() {
   const sectionRef = useRef<HTMLElement>(null);

@@ -1,6 +1,6 @@
 export const RESORT = {
-  name: "Shri Krishna Jungle Resort",
-  shortName: "Shri Krishna",
+  name: "Shree Krishna Jungle Resort",
+  shortName: "Shree Krishna",
   tagline: "Jungle Resort · Khajuraho",
   city: "Khajuraho",
   state: "Madhya Pradesh",
@@ -21,7 +21,8 @@ export const RESORT = {
     "https://www.google.com/maps?q=24.8418403,79.9286044&z=17&output=embed",
   gaId: (import.meta.env.VITE_GA_ID as string | undefined) || "",
   socials: {
-    instagram: "https://instagram.com",
+    // TODO: Add official @shreekrishnajungleresort Instagram URL once available
+    instagram: "",
     facebook: "https://www.facebook.com/people/Shreekrishnajungleresort-Hoteljungleresortkhajuraho/61555825492307/",
     whatsapp: "https://wa.me/916232781184",
   },

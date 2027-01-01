@@ -21,7 +21,7 @@ export const FESTIVALS: FestivalEvent[] = [
       "Soft background music on the lawn",
       "Garden seating & lighting",
     ],
-    image: "/media/resort/wedding-arch-bluehour.jpg",
+    image: "/media/resort/wedding-arch-bluehour.webp",
   },
   {
     id: "diwali-stay",
@@ -35,7 +35,7 @@ export const FESTIVALS: FestivalEvent[] = [
       "Home-style festive dinner",
       "Traditional sweets on arrival",
     ],
-    image: "/media/resort/pathway-lights-dusk.jpg",
+    image: "/media/resort/pathway-lights-dusk.webp",
   },
   {
     id: "holi-lawn",
@@ -49,7 +49,7 @@ export const FESTIVALS: FestivalEvent[] = [
       "Thandai & festive snacks",
       "Freshly cooked lunch buffet",
     ],
-    image: "/media/resort/lawn-garden-sunny.jpg",
+    image: "/media/resort/lawn-garden-sunny.webp",
   },
   {
     id: "garden-dinner",
@@ -63,6 +63,6 @@ export const FESTIVALS: FestivalEvent[] = [
       "Freshly prepared dinner menu",
       "Dedicated table service",
     ],
-    image: "/media/resort/walkway-lit-trees.jpg",
+    image: "/media/resort/walkway-lit-trees.webp",
   },
 ];

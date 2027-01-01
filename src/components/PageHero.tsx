@@ -11,7 +11,7 @@ export default function PageHero({
   eyebrow,
   title,
   subtitle,
-  image = "/media/resort-wide-bluehour.jpg",
+  image = "/media/resort-wide-bluehour.webp",
 }: PageHeroProps) {
   return (
     <section className="relative flex min-h-[42svh] items-end overflow-hidden bg-bluehour pt-28 pb-14 px-6 md:px-10">

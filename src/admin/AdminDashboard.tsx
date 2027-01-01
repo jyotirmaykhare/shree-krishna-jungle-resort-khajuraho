@@ -256,7 +256,7 @@ export default function AdminDashboard() {
 
           <div className="mt-7 pb-6 border-b border-[#E7C658]/20">
             <p className="font-serif text-3xl font-light tracking-wide text-[#FAF6EF]">
-              Shri Krishna
+              Shree Krishna
             </p>
             <p className="mt-1 text-[9.5px] font-medium uppercase tracking-[0.34em] text-[#E7C658]">
               Khajuraho · Desk Console

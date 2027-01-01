@@ -16,11 +16,17 @@ import { DINING_INFO, MENU_ITEMS } from "../data/dining";
 import { FESTIVALS } from "../data/festivals";
 import { DESTINATIONS } from "../data/explore";
 import { GALLERY_ITEMS } from "../data/gallery";
+import { DEMO_ROOMS } from "../lib/demoData";
+
+// Single source of truth computed from room inventory (6 + 10 + 4 + 4 = 24 units)
+// TODO: Confirm final room count (24 vs 26) with resort owner
+const TOTAL_ROOM_UNITS = DEMO_ROOMS.reduce((sum, r) => sum + r.total_units, 0);
 
 const RESORT_STATS = [
-  { value: "26+", label: "Rooms & Cottages", sub: "Cottage Duplex Rooms & Suites" },
+  { value: String(TOTAL_ROOM_UNITS), label: "Rooms & Cottages", sub: "Cottage Duplex Rooms & Suites" },
   { value: "450", label: "Wedding Lawn Capacity", sub: "Open-air under the trees" },
   { value: "2.5 km", label: "To UNESCO Temples", sub: "8 minutes from Western Group" },
+  // TODO: Replace with verified Google Business Profile rating & review count
   { value: "4.6", label: "Guest Rating / 5", sub: "Families & wedding hosts" },
 ];
 
@@ -73,7 +79,7 @@ export default function HomePage() {
 
           <p className="mx-auto mt-6 max-w-2xl text-sm leading-[1.8] text-[#E8DFD0]/88 sm:text-base font-light">
             Destination weddings, royal receptions, and private celebrations
-            amid lantern-lit gardens and heritage courtyards at Shri Krishna
+            amid lantern-lit gardens and heritage courtyards at Shree Krishna
             Jungle Resort.
           </p>
 
@@ -139,7 +145,7 @@ export default function HomePage() {
             <div className="aspect-[4/3] w-full overflow-hidden bg-[#1C261F] shadow-[0_30px_60px_-28px_rgba(45,32,18,0.45)]">
               <img
                 src="/media/resort/dining-hall-warm.jpg"
-                alt="The Courtyard Kitchen dining hall at Shri Krishna Jungle Resort"
+                alt="The Courtyard Kitchen dining hall at Shree Krishna Jungle Resort"
                 loading="lazy"
                 className="h-full w-full object-cover"
               />
@@ -391,6 +397,7 @@ export default function HomePage() {
             <h2 className="mt-4 font-serif text-4xl font-light md:text-5xl text-[#1C261F]">
               Words From <span className="italic text-[#9E3B2B]">Our Guests</span>
             </h2>
+            {/* TODO: Replace with verified Google Business Profile rating & review count */}
             <div className="mt-4 inline-flex items-center gap-3 text-xs text-[#53493E]">
               <span className="inline-flex items-center gap-0.5 text-[#9C6B21]">
                 {Array.from({ length: 5 }).map((_, i) => (
