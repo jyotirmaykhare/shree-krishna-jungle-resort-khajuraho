@@ -9,6 +9,7 @@ export const HAS_CLERK_KEY = Boolean(
 const DEFAULT_OWNER_EMAILS = [
   "jyotirmaykhare@gmail.com",
   "kharejyotirmay3@gmail.com",
+  "shrikrishnajungleresort111111@gmail.com",
 ];
 
 const ENV_ADMIN_EMAILS = (

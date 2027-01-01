@@ -4,13 +4,18 @@
 -- https://supabase.com/dashboard/project/exswumtynjdesouadsgo/sql
 -- ============================================================================
 
--- Seed primary owner/developer accounts first so public.is_staff() passes immediately
+-- Allow multiple staff emails to share a contact phone or omit it
+alter table public.staff_allowlist alter column phone drop not null;
+alter table public.staff_allowlist drop constraint if exists staff_allowlist_phone_key;
+
+-- Seed primary owner/developer/resort accounts first so public.is_staff() passes immediately
 insert into public.staff_allowlist (email, phone, role, is_active)
 values
   ('jyotirmaykhare@gmail.com', '+919685032985', 'developer', true),
-  ('kharejyotirmay3@gmail.com', '+919685032985', 'admin', true)
+  ('kharejyotirmay3@gmail.com', null, 'admin', true),
+  ('shrikrishnajungleresort111111@gmail.com', '+916232781184', 'admin', true)
 on conflict (email) do update
-  set phone = excluded.phone,
+  set phone = coalesce(excluded.phone, public.staff_allowlist.phone),
       role = excluded.role,
       is_active = true;
 
